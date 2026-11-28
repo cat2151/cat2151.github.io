@@ -1,48 +1,51 @@
-Last updated: 2026-11-28
+Last updated: 2026-11-29
 
 # Development Status
 
 ## 現在のIssues
-オープン中のIssueはありません。現在、主要な機能は自動更新されており、安定稼働しています。
+オープン中のIssueはありません。
+このプロジェクトでは、現在解決すべき具体的な開発課題は検出されていません。
+既存のワークフローとコードベースの安定性に注力できる状況です。
 
 ## 次の一手候補
-1. プロジェクトサマリー生成の表示項目カスタマイズ機能を追加する [Issue #101](../issue-notes/101.md)
-   - 最初の小さな一歩: `ProjectSummaryCoordinator.cjs` に、サマリーに含める情報の種類を制御する新しいオプションパラメータを追加するための初期コードを変更する。
-   - Agent実行プロンプト:
-     ```
-     対象ファイル: .github/actions-tmp/.github_automation/project_summary/scripts/ProjectSummaryCoordinator.cjs
+1.  Project Summaryの出力品質改善
+    -   最初の小さな一歩: 現在生成されている`generated-docs/development-status.md`の内容を、`development-status-prompt.md`の指示と照らし合わせ、プロンプトの意図が十分に反映されているかを確認する。
+    -   Agent実行プロンプト:
+        ```
+        対象ファイル: generated-docs/development-status.md, .github/actions-tmp/.github_automation/project_summary/prompts/development-status-prompt.md, .github/actions-tmp/.github_automation/project_summary/scripts/development/DevelopmentStatusGenerator.cjs
 
-     実行内容: `ProjectSummaryCoordinator.cjs` の`run`メソッドに、生成するサマリーのセクション（例: 「最近の変更」や「現在のIssues」など）を制御するための`options`パラメータを追加する変更を提案してください。このパラメータは、利用者がどのセクションをサマリーに含めるかを選択できるようにするものです。
+        実行内容: `generated-docs/development-status.md`が`.github/actions-tmp/.github_automation/project_summary/prompts/development-status-prompt.md`の指示に従って適切に生成されているかを分析し、改善点があれば具体的に記述してください。特に、要約の正確性、次の一手候補の適切性、Agent実行プロンプトの具体性の観点から評価してください。
 
-     確認事項: 既存の`generate-project-summary.cjs`および関連する`BaseGenerator.cjs`への影響を確認し、後方互換性を保つようにしてください。
+        確認事項: `DevelopmentStatusGenerator.cjs`がプロンプトをどのように解釈し、情報を抽出しているかを確認し、生成ロジックとプロンプトの間に齟齬がないかを検討してください。
 
-     期待する出力: `ProjectSummaryCoordinator.cjs` の修正案と、`options`パラメータの利用方法を示す簡単なコードスニペットをmarkdown形式で出力してください。
-     ```
+        期待する出力: `generated-docs/development-status.md`の改善提案と、必要であれば`development-status-prompt.md`の修正案をMarkdown形式で出力してください。
+        ```
 
-2. リポジトリリストにスター数と最終更新日情報を追加する [Issue #102](../issue-notes/102.md)
-   - 最初の小さな一歩: `src/generate_repo_list/repository_processor.py` に、リポジトリのスター数と最終更新日を取得するためのロジックを追加する。
-   - Agent実行プロンプト:
-     ```
-     対象ファイル: src/generate_repo_list/repository_processor.py, src/generate_repo_list/markdown_generator.py
+2.  `generate_repo_list`モジュールのテストカバレッジ向上
+    -   最初の小さな一歩: `src/generate_repo_list/markdown_generator.py`の主要な関数（例: `generate_markdown_for_repo`）について、単体テストの基本的な構造と簡単なテストケースを記述する。
+    -   Agent実行プロンプト:
+        ```
+        対象ファイル: src/generate_repo_list/markdown_generator.py, tests/test_markdown_generator.py (新規作成を想定)
 
-     実行内容: `repository_processor.py` の`process_repository`メソッドが、GitHub APIから取得したリポジトリ情報に`stargazers_count`と`updated_at`（最終更新日）を含めるように修正してください。次に、`markdown_generator.py` がこれらの新しい情報（スター数と最終更新日）をリポジトリリストの各項目に表示できるように、Markdown生成ロジックを更新する変更を提案してください。
+        実行内容: `src/generate_repo_list/markdown_generator.py`内の`generate_markdown_for_repo`関数に対し、基本的な単体テストケースを少なくとも3つ考案し、`pytest`フレームワークに沿ったテストコードを生成してください。具体的には、異なる入力に対するマークダウン生成の正確性を検証するテストを含めてください。
 
-     確認事項: GitHub API呼び出しがこれらの情報を正しく取得できるか、また`markdown_generator.py`での表示形式が既存のレイアウトを崩さないかを確認してください。既存のテストファイル（`tests/test_repository_processor.py`, `tests/test_markdown_generator.py`）への追加/変更も考慮してください。
+        確認事項: `markdown_generator.py`内の関数が外部依存を持たないか、またはモックしやすい構造であるかを確認してください。既存のテストファイルがある場合は、その命名規則や構造に合わせるようにしてください。
 
-     期待する出力: `repository_processor.py` と `markdown_generator.py` の修正案、および新しい情報が表示された場合の出力例をmarkdown形式で出力してください。
-     ```
+        期待する出力: `tests/test_markdown_generator.py`として保存可能な、`pytest`形式のテストコードのMarkdown形式での出力。
+        ```
 
-3. `generate_repo_list.py` ワークフローのエラー通知を強化する [Issue #103](../issue-notes/103.md)
-   - 最初の小さな一歩: `src/generate_repo_list/generate_repo_list.py` に、スクリプト実行中に発生した例外を捕捉し、詳細なエラーメッセージをログに出力する処理を追加する。
-   - Agent実行プロンプト:
-     ```
-     対象ファイル: src/generate_repo_list/generate_repo_list.py
+3.  `check_large_files`アクションの設定見直し
+    -   最初の小さな一歩: 現在のプロジェクトで実際に`.github_automation/check_large_files/check-large-files.toml`が適用されているか、その内容がプロジェクトの要件と合致しているかを確認する。
+    -   Agent実行プロンプト:
+        ```
+        対象ファイル: .github/workflows/call-check-large-files.yml, .github_automation/check_large_files/check-large-files.toml, .github/actions-tmp/.github_automation/check-large-files/check-large-files.toml.default
 
-     実行内容: `generate_repo_list.py` 全体または主要な処理ブロックに`try-except`文を導入し、予期せぬエラーが発生した場合にその詳細（エラータイプ、メッセージ、トレースバック）を標準エラー出力（stderr）またはログファイルに記録するように修正してください。特に、GitHub API呼び出しやファイルI/Oに関連するエラーに焦点を当ててください。
+        実行内容: `call-check-large-files.yml`ワークフローが参照している設定ファイルがどちらであるか、またその設定内容が現在のリポジトリの大規模ファイルチェックの目的に合致しているかを分析してください。不要な設定や、より効果的な閾値・除外パスなど、改善できる点があれば提案してください。
 
-     確認事項: エラーハンドリングの追加がスクリプトの通常の実行フローを妨げないこと、および機密情報がログに含まれないことを確認してください。既存のテストでエラーパスがカバーされているかも検討してください。
+        確認事項: `check_large_files.py`スクリプトがどのように設定ファイルを読み込んでいるかを把握し、どの`toml`ファイルが優先されるか、またはどのようにマージされるかを確認してください。
 
-     期待する出力: `generate_repo_list.py` の修正案と、エラー発生時に出力されるログの例をmarkdown形式で出力してください。
+        期待する出力: `check-large-files.toml`の現在の利用状況と、必要であればその内容の最適化案をMarkdown形式で出力してください。
+        ```
 
 ---
-Generated at: 2026-11-28 07:07:35 JST
+Generated at: 2026-11-29 07:08:14 JST
