@@ -1,51 +1,50 @@
-Last updated: 2026-11-29
+Last updated: 2026-11-30
 
 # Development Status
 
 ## 現在のIssues
-オープン中のIssueはありません。
-このプロジェクトでは、現在解決すべき具体的な開発課題は検出されていません。
-既存のワークフローとコードベースの安定性に注力できる状況です。
+- 現在オープン中のIssueはありません。
+- プロジェクトは安定した状態にあり、直接的な緊急の課題は見当たりません。
+- 今後の改善点や新規機能の提案があれば、Issueとして起票することを推奨します。
 
 ## 次の一手候補
-1.  Project Summaryの出力品質改善
-    -   最初の小さな一歩: 現在生成されている`generated-docs/development-status.md`の内容を、`development-status-prompt.md`の指示と照らし合わせ、プロンプトの意図が十分に反映されているかを確認する。
-    -   Agent実行プロンプト:
-        ```
-        対象ファイル: generated-docs/development-status.md, .github/actions-tmp/.github_automation/project_summary/prompts/development-status-prompt.md, .github/actions-tmp/.github_automation/project_summary/scripts/development/DevelopmentStatusGenerator.cjs
+1. 自動生成される開発状況プロンプトの出力品質改善
+   - 最初の小さな一歩: `development-status-prompt.md` の内容をレビューし、現在の「開発状況生成プロンプト」の要件と「生成しないもの」の制約に完全に合致しているか確認する。
+   - Agent実行プロンプト:
+     ```
+     対象ファイル: .github/actions-tmp/.github_automation/project_summary/prompts/development-status-prompt.md
 
-        実行内容: `generated-docs/development-status.md`が`.github/actions-tmp/.github_automation/project_summary/prompts/development-status-prompt.md`の指示に従って適切に生成されているかを分析し、改善点があれば具体的に記述してください。特に、要約の正確性、次の一手候補の適切性、Agent実行プロンプトの具体性の観点から評価してください。
+     実行内容: 現在の `development-status-prompt.md` の内容を分析し、このプロンプトが「開発状況生成プロンプト」の指示（特に「生成するもの」と「生成しないもの」）と、現在の出力フォーマットの要件に合致しているかを評価してください。要約の具体性、次の一手候補の提案の適切性、ハルシネーションの回避について焦点を当てて評価します。
 
-        確認事項: `DevelopmentStatusGenerator.cjs`がプロンプトをどのように解釈し、情報を抽出しているかを確認し、生成ロジックとプロンプトの間に齟齬がないかを検討してください。
+     確認事項: 評価結果が「開発状況生成プロンプト」のガイドラインと完全に一致しているか、および既存の出力フォーマットを損なわないかを確認してください。
 
-        期待する出力: `generated-docs/development-status.md`の改善提案と、必要であれば`development-status-prompt.md`の修正案をMarkdown形式で出力してください。
-        ```
+     期待する出力: `development-status-prompt.md` の改善案をmarkdown形式で提示してください。具体的には、プロンプトのどの部分をどのように変更すれば、より高品質でガイドラインに沿った出力が得られるかを説明してください。
+     ```
 
-2.  `generate_repo_list`モジュールのテストカバレッジ向上
-    -   最初の小さな一歩: `src/generate_repo_list/markdown_generator.py`の主要な関数（例: `generate_markdown_for_repo`）について、単体テストの基本的な構造と簡単なテストケースを記述する。
-    -   Agent実行プロンプト:
-        ```
-        対象ファイル: src/generate_repo_list/markdown_generator.py, tests/test_markdown_generator.py (新規作成を想定)
+2. Daily Project Summaryワークフローの実行効率最適化
+   - 最初の小さな一歩: `call-daily-project-summary.yml` のGitHub Actionsログを調査し、最も時間のかかっているステップやリソースを多く消費しているステップを特定する。
+   - Agent実行プロンプト:
+     ```
+     対象ファイル: .github/workflows/call-daily-project-summary.yml
 
-        実行内容: `src/generate_repo_list/markdown_generator.py`内の`generate_markdown_for_repo`関数に対し、基本的な単体テストケースを少なくとも3つ考案し、`pytest`フレームワークに沿ったテストコードを生成してください。具体的には、異なる入力に対するマークダウン生成の正確性を検証するテストを含めてください。
+     実行内容: `call-daily-project-summary.yml` ワークフローの定義を分析し、実行時間を短縮できる可能性のあるステップや、並列化・キャッシュ利用などで最適化できる箇所を特定してください。特に、頻繁に実行されるタスクや外部サービスへの依存度が高い部分に着目します。
 
-        確認事項: `markdown_generator.py`内の関数が外部依存を持たないか、またはモックしやすい構造であるかを確認してください。既存のテストファイルがある場合は、その命名規則や構造に合わせるようにしてください。
+     確認事項: 変更がワークフローの機能性を損なわないこと、および他の依存するワークフローやスクリプトに影響を与えないことを確認してください。
 
-        期待する出力: `tests/test_markdown_generator.py`として保存可能な、`pytest`形式のテストコードのMarkdown形式での出力。
-        ```
+     期待する出力: `call-daily-project-summary.yml` の最適化に関する提案をmarkdown形式で生成してください。具体的には、どのステップが最適化の対象か、どのような変更を推奨するか（例: キャッシュの導入、並列実行、不要なステップの削除）、およびその変更による期待される効果を含めてください。
+     ```
 
-3.  `check_large_files`アクションの設定見直し
-    -   最初の小さな一歩: 現在のプロジェクトで実際に`.github_automation/check_large_files/check-large-files.toml`が適用されているか、その内容がプロジェクトの要件と合致しているかを確認する。
-    -   Agent実行プロンプト:
-        ```
-        対象ファイル: .github/workflows/call-check-large-files.yml, .github_automation/check_large_files/check-large-files.toml, .github/actions-tmp/.github_automation/check-large-files/check-large-files.toml.default
+3. リポジトリリスト自動更新処理のエラーハンドリング強化
+   - 最初の小さな一歩: `src/generate_repo_list/generate_repo_list.py` および関連するモジュールのコードをレビューし、外部API呼び出しやファイルI/Oなど、エラーが発生しやすい箇所の特定を行う。
+   - Agent実行プロンプト:
+     ```
+     対象ファイル: src/generate_repo_list/generate_repo_list.py, src/generate_repo_list/repository_processor.py
 
-        実行内容: `call-check-large-files.yml`ワークフローが参照している設定ファイルがどちらであるか、またその設定内容が現在のリポジトリの大規模ファイルチェックの目的に合致しているかを分析してください。不要な設定や、より効果的な閾値・除外パスなど、改善できる点があれば提案してください。
+     実行内容: `generate_repo_list.py` および関連する `repository_processor.py` 内のデータ取得、処理、ファイル生成ロジックを分析し、堅牢性を高めるためのエラーハンドリング強化の機会を特定してください。特に、外部API呼び出しやファイルI/Oに関連する部分に着目し、予期せぬエラー発生時の安定性を向上させることを目的とします。
 
-        確認事項: `check_large_files.py`スクリプトがどのように設定ファイルを読み込んでいるかを把握し、どの`toml`ファイルが優先されるか、またはどのようにマージされるかを確認してください。
+     確認事項: 提案される変更が、既存のデータ処理フローを中断させないこと、および適切なエラーメッセージやログが出力されることを確認してください。
 
-        期待する出力: `check-large-files.toml`の現在の利用状況と、必要であればその内容の最適化案をMarkdown形式で出力してください。
-        ```
+     期待する出力: リポジトリリスト自動更新処理におけるエラーハンドリング強化に関する改善案をmarkdown形式で提示してください。具体的には、どの関数やメソッドにどのようなエラー処理（try-exceptブロックの追加、カスタム例外、詳細なログ記録など）を追加すべきか、およびエラー発生時の挙動をどのように改善するかを説明してください。
 
 ---
-Generated at: 2026-11-29 07:08:14 JST
+Generated at: 2026-11-30 07:07:15 JST
