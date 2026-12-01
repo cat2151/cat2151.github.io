@@ -1,233 +1,205 @@
-Last updated: 2026-12-01
+Last updated: 2026-12-02
 
 # Project Overview
 
 ## プロジェクト概要
-- GitHub APIを活用し、GitHub Pagesサイト向けにリポジトリ一覧を自動生成するシステムです。
-- 検索エンジンに最適化されたMarkdownを生成し、各リポジトリの概要やリンクを公開します。
-- これにより、リポジトリの発見性とLLMによる参照性が向上し、開発効率の改善が期待されます。
+- GitHub Pagesサイト用のリポジトリ一覧を自動生成するシステムです。
+- GitHub APIを利用してリポジトリ情報を取得し、SEOに最適化されたMarkdownファイルを生成します。
+- 生成されたコンテンツは検索エンジンのクロール性を高め、LLMによるリポジトリ参照の効率化を目指します。
 
 ## 技術スタック
-使用している技術をカテゴリ別に整理して説明します。
+本プロジェクトは、以下の技術やツールを使用して開発されています。
 
 - フロントエンド:
-    - **Jekyll**: GitHub Pagesサイトの基盤として利用される静的サイトジェネレーターです。このプロジェクトはJekyllが解釈できるMarkdown形式でコンテンツを生成します。
-    - **Markdown**: 生成されるリポジトリ一覧ページのコンテンツ形式です。SEO最適化された構造で出力されます。
-    - **HTML**: 最終的にGitHub Pagesによってレンダリングされるウェブページの形式です。JSON-LDなどのSEO要素も含まれます。
+    - **GitHub Pages (Jekyll)**: 生成されたMarkdownファイルをホストし、ウェブサイトとして公開するための基盤。Jekyllは静的サイトジェネレーターで、MarkdownをHTMLに変換します。
+    - **Markdown**: リポジトリ一覧や各リポジトリの情報を記述する形式として使用。SEO最適化された構造でコンテンツが生成されます。
 - 音楽・オーディオ:
-    - 該当する技術はありません。
+    - 該当する技術は使用されていません。
 - 開発ツール:
-    - **Python**: プロジェクトの中核となるスクリプト言語です。GitHub APIからの情報取得、データの加工、Markdown生成など全ての処理を実行します。
-    - **Git**: ソースコードのバージョン管理システムです。
-    - **YAML**: 設定ファイル (`config.yml`, `strings.yml`, `seo_template.yml`) の形式として利用されます。
-    - **TOML**: シークレット情報 (`secrets.toml`) の形式として利用されます。
-    - **GitHub API**: GitHub上のリポジトリ情報をプログラムから取得するためのインターフェースです。
+    - **Python**: プロジェクトの主要なスクリプト言語であり、GitHub APIからの情報取得、データの処理、Markdownファイルの生成ロジックを実装しています。
+    - **pytest**: Pythonコードの単体テストおよび結合テストを行うためのフレームワーク。
+    - **ruff**: Pythonコードのスタイルチェック（リンティング）と自動整形（フォーマッティング）を行う高速なツール。コード品質と一貫性を保ちます。
+    - **TOML**: `secrets.toml` など、設定ファイルを記述するためのシンプルな言語。
+    - **YAML**: `config.yml`, `strings.yml` など、設定や文字列リソースを記述するための人間が読みやすいデータシリアライズ形式。
 - テスト:
-    - **pytest**: Pythonプロジェクトで広く利用されるテスティングフレームワークです。単体テストや統合テストの実行に用いられます。
+    - **pytest**: 上述の通り、コードの正確性と安定性を保証するためのテストフレームワーク。
 - ビルドツール:
-    - 本プロジェクト自体は特定のビルドツールを利用せず、Pythonスクリプトが生成処理を行います。Jekyllによるサイト構築はGitHub Pages環境で行われます。
+    - **Pythonスクリプト**: リポジトリ情報の取得からMarkdown生成までの一連の処理自体が、Pythonスクリプトによって実行される「ビルドプロセス」として機能します。
 - 言語機能:
-    - **Python**: 豊富な標準ライブラリと強力なデータ処理能力を活用しています。特にHTTPリクエスト（requestsライブラリなど）による外部API連携、ファイル操作、文字列処理が中心です。
+    - **Python**: 高レベルで汎用的なプログラミング言語。GitHub APIとの連携やファイル操作、文字列処理などに使用されます。
 - 自動化・CI/CD:
-    - 本プロジェクトは、GitHub Pagesサイトのリポジトリ一覧を自動生成する「システム」であり、その実行はGitHub ActionsなどのCI/CD環境下で行われることが想定されますが、このプロジェクト自体が直接CI/CDツールを提供しているわけではありません。スクリプトによる自動処理が中心です。
+    - **GitHub Actions (示唆)**: `.github_automation` ディレクトリが存在することから、コード品質チェックやデプロイなどの自動化にGitHub Actionsが利用されている可能性があります。
 - 開発標準:
-    - **Ruff**: Pythonコードのリンティング（静的解析）とフォーマットを高速に行うツールです。コード品質と一貫性を保つために使用されます。
-    - **EditorConfig**: 複数のエディタやIDE間でコーディングスタイル（インデント、改行コードなど）を統一するための設定ファイルです。
+    - **ruff**: Pythonコードの品質と一貫性を維持するためのリンター・フォーマッター。
+    - **.editorconfig**: 異なるエディタやIDEを使用する開発者間で、インデントスタイルや文字コードなどのコーディングスタイルを統一するための設定ファイル。
 
 ## ファイル階層ツリー
 ```
-📄 .editorconfig
-📁 .github_automation/
-  📁 check_large_files/
-    📖 README.md
-    📄 check-large-files.toml
-    📁 scripts/
-      📄 check_large_files.py
-📄 .gitignore
-📄 LICENSE
-📖 README.md
-📄 _config.yml
-📁 assets/
-  📄 favicon-16x16.png
-  📄 favicon-192x192.png
-  📄 favicon-32x32.png
-  📄 favicon-512x512.png
-📄 debug_project_overview.py
-📁 generated-docs/
-🌐 googled947dc864c270e07.html
-📖 index.md
-📁 issue-notes/
-  📖 22.md
-📊 manifest.json
-📄 pytest.ini
-📄 requirements-dev.txt
-📄 requirements.txt
-📄 robots.txt
-📄 ruff.toml
-📁 src/
-  📄 __init__.py
-  📁 generate_repo_list/
-    📄 __init__.py
-    📄 badge_generator.py
-    📄 config.yml
-    📄 config_manager.py
-    📄 date_formatter.py
-    📄 generate_repo_list.py
-    📊 json_ld_template.json
-    📄 language_info.py
-    📄 markdown_generator.py
-    📄 project_overview_fetcher.py
-    📄 readme_badge_extractor.py
-    📄 repository_processor.py
-    📄 seo_template.yml
-    📄 statistics_calculator.py
-    📄 strings.yml
-    📄 template_processor.py
-    📄 url_utils.py
-📄 test_project_overview.py
-📁 tests/
-  📄 conftest.py
-  📄 test_badge_generator_integration.py
-  📄 test_check_large_files.py
-  📄 test_config.py
-  📄 test_date_formatter.py
-  📄 test_environment.py
-  📄 test_integration.py
-  📄 test_markdown_generator.py
-  📄 test_project_overview_fetcher.py
-  📄 test_readme_badge_extractor.py
-  📄 test_repository_processor.py
+.editorconfig
+.github_automation/
+  check_large_files/
+    README.md
+    check-large-files.toml
+    scripts/
+      check_large_files.py
+.gitignore
+LICENSE
+README.md
+_config.yml
+assets/
+  favicon-16x16.png
+  favicon-192x192.png
+  favicon-32x32.png
+  favicon-512x512.png
+debug_project_overview.py
+generated-docs/
+googled947dc864c270e07.html
+index.md
+issue-notes/
+  22.md
+manifest.json
+pytest.ini
+requirements-dev.txt
+requirements.txt
+robots.txt
+ruff.toml
+src/
+  __init__.py
+  generate_repo_list/
+    __init__.py
+    badge_generator.py
+    config.yml
+    config_manager.py
+    date_formatter.py
+    generate_repo_list.py
+    json_ld_template.json
+    language_info.py
+    markdown_generator.py
+    project_overview_fetcher.py
+    readme_badge_extractor.py
+    repository_processor.py
+    seo_template.yml
+    statistics_calculator.py
+    strings.yml
+    template_processor.py
+    url_utils.py
+test_project_overview.py
+tests/
+  conftest.py
+  test_badge_generator_integration.py
+  test_check_large_files.py
+  test_config.py
+  test_date_formatter.py
+  test_environment.py
+  test_integration.py
+  test_markdown_generator.py
+  test_project_overview_fetcher.py
+  test_readme_badge_extractor.py
+  test_repository_processor.py
 ```
 
 ## ファイル詳細説明
-- **`.editorconfig`**: コードエディタのインデントスタイル、文字コード、改行コードなどの設定を定義し、プロジェクト全体のコーディングスタイルを統一します。
-- **`.github_automation/`**: GitHub Actionsなどの自動化タスクに関連するスクリプトや設定ファイルを格納するディレクトリです。
-    - **`check_large_files/`**: 大容量ファイルを検出するための自動化スクリプト群です。
-        - **`README.md`**: `check_large_files` ディレクトリの目的と使い方を説明します。
-        - **`check-large-files.toml`**: 大容量ファイルチェックの設定を定義します。
-        - **`scripts/check_large_files.py`**: Gitリポジトリ内の大容量ファイルを特定するPythonスクリプトです。
-- **`.gitignore`**: Gitがバージョン管理の対象から除外するファイルやディレクトリ（例: 一時ファイル、ログファイル、シークレット情報）を指定します。
-- **`LICENSE`**: プロジェクトのライセンス情報（MITライセンス）を記載したファイルです。
-- **`README.md`**: プロジェクトの概要、目的、主な機能、使い方、設定方法などを説明するメインのドキュメントファイルです。
-- **`_config.yml`**: JekyllベースのGitHub Pagesサイト全体のグローバルな設定を定義するファイルです。テーマ、プラグイン、変数の設定などを含みます。
-- **`assets/`**: ウェブサイトで使用される静的アセット（画像、ファビコンなど）を格納するディレクトリです。
-    - **`favicon-16x16.png`**, **`favicon-192x192.png`**, **`favicon-32x32.png`**, **`favicon-512x512.png`**: ウェブサイトのファビコン（ブラウザタブやブックマークに表示されるアイコン）の各サイズ版です。
-- **`debug_project_overview.py`**: プロジェクト概要取得機能の動作確認やデバッグを行うためのスクリプトです。
-- **`generated-docs/`**: 各リポジトリから取得した概要などの生成済みドキュメントを一時的、あるいは永続的に保存する可能性があるディレクトリです。
-- **`googled947dc864c270e07.html`**: Google Search Consoleにおけるサイトの所有権確認に使用されるHTMLファイルです。
-- **`index.md`**: `generate_repo_list.py` スクリプトによって生成される、GitHubリポジトリ一覧を含むメインのMarkdownファイルです。GitHub Pagesのトップページとして表示されます。
-- **`issue-notes/`**: 開発中の課題やメモ、特定のイシューに関する詳細を記録するディレクトリです。
-    - **`22.md`**: 特定のイシュー番号（22）に関するメモや詳細が記述されたMarkdownファイルです。
-- **`manifest.json`**: プログレッシブウェブアプリ（PWA）の機能を提供する際に必要となるマニフェストファイルです。アプリの表示名、アイコン、表示モードなどを定義します。
-- **`pytest.ini`**: pytestテストフレームワークの設定ファイルです。テストの検出ルール、フィクスチャ、プラグインなどを設定します。
-- **`requirements-dev.txt`**: 開発環境やテスト環境で必要となるPythonライブラリの依存関係をリストアップしたファイルです。
-- **`requirements.txt`**: プロジェクトの実行（本番環境）で必要となるPythonライブラリの依存関係をリストアップしたファイルです。
-- **`robots.txt`**: 検索エンジンのクローラーに対して、ウェブサイトのどのページをクロールしてよいか、またはしてはならないかを指示するファイルです。
-- **`ruff.toml`**: Pythonコードリンター/フォーマッタであるRuffの設定ファイルです。コードスタイルルールや無視するファイルなどを定義します。
-- **`src/`**: プロジェクトの主要なソースコードが配置されるルートディレクトリです。
-    - **`__init__.py`**: `src` ディレクトリがPythonパッケージであることを示します。
-    - **`generate_repo_list/`**: リポジトリ一覧生成ロジックのメインパッケージです。
-        - **`__init__.py`**: `generate_repo_list` ディレクトリがPythonパッケージであることを示します。
-        - **`badge_generator.py`**: 各リポジトリの言語やライセンスなどのバッジ情報を生成するロジックを含みます。
-        - **`config.yml`**: プロジェクト概要取得機能などの技術的パラメータや設定値を定義するYAMLファイルです。
-        - **`config_manager.py`**: プロジェクトの設定ファイル（`config.yml`や`secrets.toml`など）を読み込み、管理する役割を担います。
-        - **`date_formatter.py`**: 日付や時刻の表示形式を整形するためのユーティリティ関数を提供します。
-        - **`generate_repo_list.py`**: リポジトリ一覧生成プロセスのエントリポイントとなるメインスクリプトです。全体のフローを制御します。
-        - **`json_ld_template.json`**: SEOのために構造化データ（JSON-LD）を生成する際のテンプレートです。
-        - **`language_info.py`**: リポジトリのプログラミング言語に関する情報を処理、整形するロジックを含みます。
-        - **`markdown_generator.py`**: 最終的なリポジトリ一覧や各リポジトリの詳細を含むMarkdownコンテンツを生成するロジックを担います。
-        - **`project_overview_fetcher.py`**: 各リポジトリの特定のファイル（例: `generated-docs/project-overview.md`）からプロジェクト概要を非同期で取得する役割を担います。
-        - **`readme_badge_extractor.py`**: リポジトリのREADMEファイルからバッジ（例: ビルドステータス、カバレッジ）の情報を抽出するロジックです。
-        - **`repository_processor.py`**: GitHub APIから取得した生のリポジトリデータを整形し、表示に適した形式に処理する主要なロジックを含みます。
-        - **`seo_template.yml`**: 検索エンジン最適化（SEO）に関連するメタデータやテンプレート設定を定義するYAMLファイルです。
-        - **`statistics_calculator.py`**: リポジトリのスター数、フォーク数、最終更新日などの統計情報を計算・処理するロジックです。
-        - **`strings.yml`**: ユーザーインターフェースに表示されるメッセージや文言を一元的に管理するYAMLファイルです。多言語対応や文言変更を容易にします。
-        - **`template_processor.py`**: Markdown生成時に使用されるテンプレートの読み込みや変数置換を行うロジックです。
-        - **`url_utils.py`**: URLの生成、解析、検証など、URLに関連するユーティリティ関数を提供します。
-- **`test_project_overview.py`**: `project_overview_fetcher` モジュールの機能に関する単体テストスクリプトです。
-- **`tests/`**: プロジェクトのテストスクリプトを格納するディレクトリです。
-    - **`conftest.py`**: pytestのテスト実行時に使用されるフィクスチャ（テストデータや環境設定）やヘルパー関数を定義します。
-    - **`test_badge_generator_integration.py`**: バッジ生成機能の統合テストです。
-    - **`test_check_large_files.py`**: 大容量ファイルチェック機能のテストです。
-    - **`test_config.py`**: 設定ファイルの読み込みや解析に関するテストです。
-    - **`test_date_formatter.py`**: 日付フォーマットユーティリティのテストです。
-    - **`test_environment.py`**: 実行環境の依存関係や設定に関するテストです。
-    - **`test_integration.py`**: プロジェクトの主要なコンポーネント間の連携を検証する統合テストです。
-    - **`test_markdown_generator.py`**: Markdown生成ロジックのテストです。
-    - **`test_project_overview_fetcher.py`**: プロジェクト概要取得機能のテストです。
-    - **`test_readme_badge_extractor.py`**: READMEからのバッジ抽出機能のテストです。
-    - **`test_repository_processor.py`**: リポジトリ情報処理ロジックのテストです。
+
+- **.editorconfig**: 異なるエディタを使用する開発者間で、コーディングスタイル（インデント、改行コードなど）を統一するための設定ファイル。
+- **.github_automation/**: GitHub Actionsなどを用いた自動化スクリプトや設定を格納するディレクトリ。
+    - **check_large_files/**: 大容量ファイルがないかをチェックする自動化ワークフロー。
+        - **README.md**: `check_large_files` ワークフローの目的と使用方法を説明するドキュメント。
+        - **check-large-files.toml**: 大容量ファイルチェックの設定ファイル。
+        - **scripts/check_large_files.py**: 大容量ファイルを検出するためのPythonスクリプト。
+- **.gitignore**: Gitのバージョン管理から除外するファイルやディレクトリを指定する設定ファイル。
+- **LICENSE**: 本プロジェクトのライセンス情報（MITライセンス）を記述したファイル。
+- **README.md**: プロジェクトの概要、目的、使い方、設定方法などを説明するメインのドキュメント。
+- **_config.yml**: Jekyllサイト全体の構成設定ファイル。GitHub Pagesサイトの動作に影響を与えます。
+- **assets/**: GitHub Pagesサイトで利用される画像やアイコンなどの静的ファイルを格納するディレクトリ。
+    - **favicon-16x16.png, favicon-192x192.png, favicon-32x32.png, favicon-512x512.png**: サイトのファビコン（ブラウザのタブなどに表示されるアイコン）の各サイズ画像。
+- **debug_project_overview.py**: プロジェクト概要取得機能のテストやデバッグに特化したPythonスクリプト。
+- **generated-docs/**: 他のリポジトリから取得したドキュメント（例：`project-overview.md`）が一時的に配置されることを想定したディレクトリ。
+- **googled947dc864c270e07.html**: Google Search Consoleなどでサイトの所有権を確認するために使用されることが多い検証用HTMLファイル。
+- **index.md**: 生成されたリポジトリ一覧が書き込まれる、GitHub PagesサイトのトップページとなるMarkdownファイル。
+- **issue-notes/**: 開発中の課題や議論に関するメモを格納するディレクトリ。
+    - **22.md**: 特定の課題（例: Issue #22）に関する詳細なメモや検討内容を記述したMarkdownファイル。
+- **manifest.json**: プログレッシブウェブアプリ (PWA) の機能を提供するための設定ファイル。ウェブアプリの表示方法やアイコンなどを定義します。
+- **pytest.ini**: Pythonのテストフレームワークである `pytest` の設定ファイル。テストの実行方法などをカスタマイズします。
+- **requirements-dev.txt**: 開発時やテスト時に必要なPythonライブラリの依存関係をリストアップしたファイル。
+- **requirements.txt**: 本番環境でプロジェクトを実行するために必要なPythonライブラリの依存関係をリストアップしたファイル。
+- **robots.txt**: 検索エンジンのクローラーに対して、ウェブサイトのどの部分をクロールしてよいか、またはしてはいけないかを指示するファイル。
+- **ruff.toml**: Pythonコードのリンターおよびフォーマッターである `ruff` の設定ファイル。コードスタイルや品質ルールを定義します。
+- **src/**: プロジェクトの主要なPythonソースコードを格納するディレクトリ。
+    - **__init__.py**: Pythonパッケージであることを示すファイル。
+    - **generate_repo_list/**: リポジトリ一覧生成のメインロジックを含むPythonパッケージ。
+        - **__init__.py**: Pythonパッケージであることを示すファイル。
+        - **badge_generator.py**: リポジトリの言語やステータスなどのバッジ情報を生成するロジックを実装したスクリプト。
+        - **config.yml**: リポジトリ一覧生成処理に関する技術的なパラメータ（例：プロジェクト概要取得の有効化、対象ファイルパス）を設定するファイル。
+        - **config_manager.py**: `config.yml` や `secrets.toml` などの設定ファイルを読み込み、管理するユーティリティモジュール。
+        - **date_formatter.py**: 日付や時刻の表示形式を整形するためのユーティリティ関数を提供するモジュール。
+        - **generate_repo_list.py**: GitHub APIからリポジトリ情報を取得し、整形してMarkdown形式のリポジトリ一覧を生成するメインスクリプト。
+        - **json_ld_template.json**: 検索エンジン最適化（SEO）のために、リポジトリ情報をJSON-LD形式で構造化データとして埋め込むためのテンプレートファイル。
+        - **language_info.py**: リポジトリのプログラミング言語情報を処理し、表示に適した形式に変換するロジック。
+        - **markdown_generator.py**: 最終的なリポジトリ一覧のMarkdownコンテンツを生成するロジックを実装したモジュール。
+        - **project_overview_fetcher.py**: 各GitHubリポジトリの特定のファイル（例：`generated-docs/project-overview.md`）から、プロジェクト概要の3行説明を自動取得するロジック。
+        - **readme_badge_extractor.py**: 各リポジトリのREADMEファイルから、既存のバッジ情報（例：ビルドステータス、カバレッジ）を抽出するロジック。
+        - **repository_processor.py**: GitHub APIから取得した生のリポジトリデータを、表示に必要な形式に加工・整形するロジック。
+        - **seo_template.yml**: 検索エンジン最適化（SEO）に関連するメタデータや記述のテンプレートを定義するファイル。
+        - **statistics_calculator.py**: 各リポジトリのスター数、フォーク数などの統計情報を計算するロジック。
+        - **strings.yml**: サイト上で表示される各種メッセージや文言を集中管理するファイル。多言語対応や文言統一に貢献します。
+        - **template_processor.py**: Markdown生成時に使用するテンプレート（例：JekyllのLiquid構文など）を処理するモジュール。
+        - **url_utils.py**: GitHub APIのエンドポイントやリポジトリURLなど、URL関連のユーティリティ関数。
+- **test_project_overview.py**: `project_overview_fetcher.py` モジュールの単体テストを記述したスクリプト。
+- **tests/**: プロジェクト全体のテストコードを格納するディレクトリ。
+    - **conftest.py**: `pytest` のテスト実行において、共通のフィクスチャやヘルパー関数を定義するためのファイル。
+    - **test_badge_generator_integration.py**: バッジ生成機能の統合テスト。
+    - **test_check_large_files.py**: 大容量ファイルチェック機能のテスト。
+    - **test_config.py**: 設定ファイルの読み込みと処理に関するテスト。
+    - **test_date_formatter.py**: 日付フォーマット機能のテスト。
+    - **test_environment.py**: 実行環境に関する前提条件や設定のテスト。
+    - **test_integration.py**: 主要なコンポーネント間の連携を検証する統合テスト。
+    - **test_markdown_generator.py**: Markdown生成機能のテスト。
+    - **test_project_overview_fetcher.py**: プロジェクト概要取得機能のテスト。
+    - **test_readme_badge_extractor.py**: READMEからのバッジ抽出機能のテスト。
+    - **test_repository_processor.py**: リポジトリデータ処理機能のテスト。
 
 ## 関数詳細説明
-このプロジェクトは多くのモジュールに分かれており、それぞれが特定の機能を持っています。主要なモジュールとその中に含まれるであろう主要な関数の役割、引数、戻り値、機能を推測して説明します。具体的なコードがないため、詳細なシグネチャは省略し、一般的なパターンを記述します。
+提供されたプロジェクト情報には個々の関数の詳細なシグネチャ（引数、戻り値）や具体的な実装は含まれていませんが、ファイル名から推測される主要な関数の役割を以下に示します。
 
-- **`src/generate_repo_list/generate_repo_list.py`**:
-    - `main()`:
-        - 役割: プログラムのエントリポイント。全体の処理フローを制御します。
-        - 引数: なし (コマンドライン引数は内部で解析されます)。
-        - 戻り値: なし。
-        - 機能: コマンドライン引数の解析、設定の読み込み、リポジトリ情報の取得と処理、Markdownの生成、結果のファイル出力を行います。
-    - `parse_arguments()`:
-        - 役割: コマンドライン引数 (`--username`, `--output`, `--limit` など) を解析します。
-        - 引数: なし。
-        - 戻り値: 解析された引数を含むオブジェクト（例: `argparse.Namespace`）。
-        - 機能: `argparse` モジュールを使用して、ユーザーが指定したオプションを解釈します。
-- **`src/generate_repo_list/config_manager.py`**:
-    - `load_config(config_path: str) -> dict`:
-        - 役割: YAML形式の設定ファイルを読み込みます。
-        - 引数: `config_path` (str): 設定ファイルのパス。
-        - 戻り値: `dict`: 設定内容を格納した辞書。
-        - 機能: 指定されたパスからYAMLファイルを読み込み、Pythonの辞書形式に変換します。
-    - `load_secrets(secrets_path: str) -> dict`:
-        - 役割: TOML形式のシークレットファイルを読み込みます。
-        - 引数: `secrets_path` (str): シークレットファイルのパス。
-        - 戻り値: `dict`: シークレット内容を格納した辞書。
-        - 機能: GitHubトークンなどの機密情報を安全に読み込みます。
-- **`src/generate_repo_list/repository_processor.py`**:
-    - `fetch_repositories(username: str, token: str, limit: int = None) -> list`:
-        - 役割: GitHub APIを使用して、指定されたユーザーのリポジトリ情報を取得します。
-        - 引数: `username` (str): GitHubユーザー名、`token` (str): GitHubパーソナルアクセストークン、`limit` (int, optional): 取得するリポジトリ数の上限。
-        - 戻り値: `list`: 取得したリポジトリ情報のリスト（辞書形式）。
-        - 機能: `requests` ライブラリなどを用いてGitHub REST APIを呼び出し、リポジトリデータをフェッチします。
-    - `process_repository_data(repo_data: dict, config: dict) -> dict`:
-        - 役割: 取得した生のリポジトリデータを整形し、必要な情報を抽出・加工します。
-        - 引数: `repo_data` (dict): GitHub APIから取得した個々のリポジトリデータ、`config` (dict): プロジェクト設定。
-        - 戻り値: `dict`: 整形済みのリポジトリ情報。
-        - 機能: リポジトリ名、説明、URL、言語、スター数などを抽出・加工し、他のモジュールが利用しやすい形式に変換します。
-- **`src/generate_repo_list/project_overview_fetcher.py`**:
-    - `fetch_project_overview(repo_name: str, config: dict) -> str`:
-        - 役割: 各リポジトリの特定のパス（例: `generated-docs/project-overview.md`）からプロジェクト概要の3行説明を取得します。
-        - 引数: `repo_name` (str): リポジトリ名、`config` (dict): プロジェクト設定。
-        - 戻り値: `str`: 抽出されたプロジェクト概要の文字列。取得に失敗した場合は空文字列など。
-        - 機能: GitHub APIを介してリポジトリ内のファイルを読み込み、設定されたセクションから概要をパースします。
-- **`src/generate_repo_list/markdown_generator.py`**:
-    - `generate_markdown_output(repositories: list, template_data: dict) -> str`:
-        - 役割: 処理済みのリポジトリ情報とテンプレートデータを用いて、最終的なMarkdownコンテンツを生成します。
-        - 引数: `repositories` (list): 整形済みリポジトリ情報のリスト、`template_data` (dict): テンプレートに埋め込む追加データ。
-        - 戻り値: `str`: 生成されたMarkdown文字列。
-        - 機能: Jinja2などのテンプレートエンジンや文字列フォーマットを利用して、HTMLやMarkdown要素を組み合わせた出力を作成します。
-
-上記以外のファイルにも多くの関数が含まれますが、来訪者向けに主要な処理フローに関わるものを厳選しました。
+- **`src/generate_repo_list/badge_generator.py` 内の関数**:
+    - **役割**: リポジトリ情報に基づいて、言語やステータスを示すバッジ（例: Python, Active）の表示データを生成します。
+    - **機能**: リポジトリの属性を解析し、適切なバッジのテキストやスタイルを決定します。
+    - **引数**: リポジトリの詳細情報を含む辞書型データ。
+    - **戻り値**: バッジの表示に必要な情報（テキスト、色、リンクなど）。
+- **`src/generate_repo_list/config_manager.py` 内の関数**:
+    - **役割**: プロジェクトの設定ファイル（`config.yml` や `secrets.toml` など）を読み込み、設定値を取得します。
+    - **機能**: 指定されたパスから設定ファイルをパースし、キーに対応する値を安全に提供します。
+    - **引数**: 設定ファイルのパス、または取得したい設定のキー。
+    - **戻り値**: 設定値、または設定オブジェクト。
+- **`src/generate_repo_list/date_formatter.py` 内の関数**:
+    - **役割**: 日時オブジェクトを特定の文字列フォーマットに変換します。
+    - **機能**: 例えば、GitHub APIから取得した日付文字列を「YYYY年MM月DD日」のようなユーザーフレンドリーな形式に変換します。
+    - **引数**: 日時情報を含むオブジェクトや文字列。
+    - **戻り値**: フォーマットされた日付文字列。
+- **`src/generate_repo_list/generate_repo_list.py` 内の関数 (例: `main`)**:
+    - **役割**: プログラムのエントリポイントであり、GitHub APIからリポジトリ情報を取得し、最終的なMarkdownファイルを生成する一連の処理を統括します。
+    - **機能**: コマンドライン引数を解析し、他のモジュールの関数を呼び出してデータ取得、処理、Markdown生成、ファイル出力を行います。
+    - **引数**: コマンドライン引数（例: `--username`, `--output`, `--limit`）。
+    - **戻り値**: 通常はNone (副作用としてファイルを出力)。
+- **`src/generate_repo_list/project_overview_fetcher.py` 内の関数 (例: `fetch_overview`)**:
+    - **役割**: 特定のGitHubリポジトリから、`project-overview.md` ファイルの内容を読み込み、プロジェクトの3行概要を抽出します。
+    - **機能**: GitHub APIを介してファイルをフェッチし、Markdownを解析して指定されたセクションから概要テキストを抽出します。
+    - **引数**: リポジトリ名、オーナー名、GitHubトークン、設定（ファイルパス、セクションタイトルなど）。
+    - **戻り値**: 抽出されたプロジェクト概要の文字列リスト。
+- **`src/generate_repo_list/markdown_generator.py` 内の関数 (例: `generate_repo_list_markdown`)**:
+    - **役割**: 処理済みのリポジトリデータに基づいて、GitHub Pages用の最終的なMarkdownコンテンツを生成します。
+    - **機能**: テンプレートとリポジトリデータを組み合わせて、バッジ、概要、リンクなどを含む整形されたMarkdownテキストを作成します。
+    - **引数**: 整形されたリポジトリデータのリスト、設定情報。
+    - **戻り値**: 生成されたMarkdown形式の文字列。
+- **`src/generate_repo_list/repository_processor.py` 内の関数 (例: `process_repo_data`)**:
+    - **役割**: GitHub APIから取得した生のリポジトリデータを、Markdown生成に適した形式に加工・整形します。
+    - **機能**: 必要な情報（リポジトリ名、説明、言語、スター数など）を抽出し、追加の処理（例えば、プロジェクト概要のフェッチ）を適用します。
+    - **引数**: GitHub APIから取得した単一のリポジトリデータ辞書。
+    - **戻り値**: 処理され、整形されたリポジトリ情報の辞書。
 
 ## 関数呼び出し階層ツリー
-提供された情報から直接的な関数呼び出し階層は特定できませんでしたが、プロジェクトの目的とファイル構造から主要な処理フローにおける関数呼び出しの概念的な階層を推測し、以下に示します。
-
 ```
-generate_repo_list.py (main エントリポイント)
-├── parse_arguments()  (コマンドライン引数を解析)
-├── config_manager.load_config()  (設定ファイルを読み込み)
-├── config_manager.load_secrets()  (GitHubトークンなどの機密情報を読み込み)
-├── repository_processor.fetch_repositories()  (GitHub APIからリポジトリ一覧を取得)
-│   └── (ループ: 各リポジトリに対して以下の処理を実行)
-│       ├── project_overview_fetcher.fetch_project_overview()  (各リポジトリの概要を取得)
-│       ├── readme_badge_extractor.extract_badges()  (READMEからバッジ情報を抽出)
-│       ├── badge_generator.generate_badges()  (言語、ライセンスなどのバッジを生成)
-│       ├── language_info.get_language_details()  (リポジトリの言語情報を処理)
-│       └── statistics_calculator.calculate_stats()  (スター数などの統計情報を計算)
-├── markdown_generator.generate_markdown_output()  (整形済みデータからMarkdownを生成)
-│   └── template_processor.process_template() (Markdownテンプレートにデータを適用)
-├── (生成されたMarkdownをファイルに書き出す処理)
-└── (エラーハンドリングやログ出力)
+関数呼び出し階層を分析できませんでした
 
 ---
-Generated at: 2026-12-01 07:09:03 JST
+Generated at: 2026-12-02 07:10:21 JST
