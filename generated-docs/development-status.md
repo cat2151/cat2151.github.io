@@ -1,48 +1,50 @@
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
 # Development Status
 
 ## 現在のIssues
-オープン中のIssueはありません。
+- 現在オープン中のIssuesはありません。
+- 新規のタスクやIssueの作成は登録されていません。
+- プロジェクトは安定稼働しており、自動更新系のワークフローが定期実行されています。
 
 ## 次の一手候補
-1. 開発状況生成プロンプトの出力改善 (新規提案)
-   - 最初の小さな一歩: 現在の`development-status-prompt.md`をレビューし、「オープン中のIssueがない」状況でどのような「次の一手候補」を提案すべきか、ガイドラインの修正案をまとめる。
+1. リポジトリリスト生成機能のテスト追加 (関連Issueなし)
+   - 最初の小さな一歩: `tests/` ディレクトリ内の既存テストコードを確認し、未テストのモジュールを特定する
    - Agent実行プロンプト:
      ```
-     対象ファイル: .github/actions-tmp/.github_automation/project_summary/prompts/development-status-prompt.md
+     対象ファイル: `src/generate_repo_list/generate_repo_list.py` と `tests/test_integration.py`
 
-     実行内容: 対象ファイルの内容を分析し、「現在のオープンIssuesがない」状況で「次の一手候補」を生成する際のロジック（特にハルシネーションを避けつつ有用な提案を行う方法）を改善するための変更点を検討してください。具体的には、プロジェクトの現状（最近のコミット、ファイル構造など）から派生する、保守・改善系のタスクを提案するためのガイドラインの追加を考慮してください。
+     実行内容: `generate_repo_list.py` のメイン処理フローを分析し、カバレッジが不足しているエッジケースを特定した上で、テストケースの追加案を markdown 形式で提案してください。
 
-     確認事項: 現在のプロンプトガイドライン（特に「生成しないもの」セクション）との整合性を確認し、ハルシネーションを避ける原則を維持することを最優先とします。
+     確認事項: 作業前に既存の pytest 環境（`pytest.ini`, `requirements-dev.txt`）および既存テストの実行結果に影響を与えないことを確認してください。
 
-     期待する出力: 提案するガイドラインの修正案をmarkdown形式で出力してください。
+     期待する出力: 不足しているテストケースの洗い出し結果と、追加すべきテストコードのスニペットを markdown 形式で出力してください。
      ```
 
-2. `generate_repo_list` 機能の堅牢性向上 (新規提案)
-   - 最初の小さな一歩: `src/generate_repo_list/generate_repo_list.py` のコードを読み込み、主要な処理パスでエラーが発生した場合の例外処理と、デバッグに役立つログ出力が適切に行われているかを確認する。
+2. 大容量ファイルチェッカーの設定見直し (関連Issueなし)
+   - 最初の小さな一歩: `.github_automation/check_large_files/check-large-files.toml` の設定内容を確認する
    - Agent実行プロンプト:
      ```
-     対象ファイル: src/generate_repo_list/generate_repo_list.py, src/generate_repo_list/*.py
+     対象ファイル: `.github_automation/check_large_files/check-large-files.toml` と `.github_automation/check_large_files/scripts/check_large_files.py`
 
-     実行内容: `generate_repo_list.py` および関連するモジュール（例: `repository_processor.py`, `markdown_generator.py`）におけるエラーハンドリングの現状を分析し、より堅牢なエラー処理とデバッグに役立つ詳細なログ記録メカニズムを導入するための改善点を提案してください。
+     実行内容: 対象ファイルの設定項目とスクリプトの実装を分析し、ファイルサイズ制限のしきい値や除外パターンの設定が適切に機能しているかを検証してください。
 
-     確認事項: 既存のコードの動作に影響を与えず、ログレベルや出力フォーマットの一貫性を保つようにします。また、機密情報がログに出力されないことを確認してください。
+     確認事項: 既存のチェック処理や関連するワークフロー（`.github/workflows/call-check-large-files.yml`）への影響を確認してください。
 
-     期待する出力: 改善提案をmarkdown形式で出力し、具体的なコード変更の例（擬似コードまたは提案コードスニペット）を含めてください。
+     期待する出力: 設定項目の検証結果と、必要に応じた設定の最適化案を markdown 形式で出力してください。
      ```
 
-3. `daily-project-summary` ワークフローの依存関係最適化 (新規提案)
-   - 最初の小さな一歩: `.github/workflows/call-daily-project-summary.yml` を分析し、呼び出しているスクリプトファイルとそのパスを特定し、それらのスクリプトが本当に必要か、あるいはより効率的な方法で実行できないかを検討する。
+3. プロジェクト概要・ドキュメント生成プロンプトの確認 (関連Issueなし)
+   - 最初の小さな一歩: `generated-docs/project-overview-generated-prompt.md` の内容を確認する
    - Agent実行プロンプト:
      ```
-     対象ファイル: .github/workflows/call-daily-project-summary.yml, .github/actions-tmp/.github_automation/project_summary/scripts/*.cjs
+     対象ファイル: `generated-docs/project-overview-generated-prompt.md` と `.github/actions-tmp/.github_automation/project_summary/prompts/project-overview-prompt.md`
 
-     実行内容: `call-daily-project-summary.yml` ワークフローが依存するスクリプトファイル（例: `ProjectSummaryCoordinator.cjs`, `DevelopmentStatusGenerator.cjs`）について、冗長な依存関係や未使用のコードがないかを分析し、ワークフローの効率性と保守性を向上させるための最適化案を提案してください。特に、ファイルパスの整理や不要なスクリプトの削除を検討します。
+     実行内容: プロジェクト概要を生成するためのプロンプト内容を比較・分析し、改善すべき表現や不足している情報を洗い出してください。
 
-     確認事項: ワークフローの機能が損なわれないこと、および変更が他の自動化プロセスに悪影響を与えないことを確認してください。
+     確認事項: テンプレートや自動生成スクリプトの動作仕様に矛盾が生じないことを確認してください。
 
-     期待する出力: 依存関係の最適化に関する提案をmarkdown形式で出力し、具体的なファイル変更の例（削除するファイル、変更するパスなど）を含めてください。
+     期待する出力: プロンプトの改善点および修正案を markdown 形式で出力してください。
 
 ---
-Generated at: 2026-12-02 07:10:34 JST
+Generated at: 2026-12-03 07:09:46 JST
