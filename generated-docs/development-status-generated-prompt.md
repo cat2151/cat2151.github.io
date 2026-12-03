@@ -1,4 +1,4 @@
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 
 # 開発状況生成プロンプト（開発者向け）
 
@@ -280,6 +280,8 @@ Last updated: 2026-12-03
 
 ## 最近の変更（過去7日間）
 ### コミット履歴:
+cad015e Auto-update repository list - 2026-12-02
+3cb5a81 Update project summaries (overview & development status) [auto]
 b4f98f9 Auto-update repository list - 2026-12-01
 794dcf8 Update project summaries (overview & development status) [auto]
 44cba0d Auto-update repository list - 2026-11-30
@@ -288,8 +290,6 @@ ac4bcec Auto-update repository list - 2026-11-29
 6087172 Update project summaries (overview & development status) [auto]
 ced090a Auto-update repository list - 2026-11-28
 7a236f5 Update project summaries (overview & development status) [auto]
-27202b1 Auto-update repository list - 2026-11-27
-58b594e Update project summaries (overview & development status) [auto]
 
 ### 変更されたファイル:
 generated-docs/development-status-generated-prompt.md
@@ -300,4 +300,4 @@ index.md
 
 
 ---
-Generated at: 2026-12-03 07:09:44 JST
+Generated at: 2026-12-04 07:08:49 JST
