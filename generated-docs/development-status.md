@@ -1,51 +1,50 @@
-Last updated: 2026-12-04
+Last updated: 2026-12-05
 
 # Development Status
 
 ## 現在のIssues
-- オープン中のIssueは現在ありません。
-- 新規機能追加やバグ修正に関するIssueは登録されていません。
-- タスク管理状況は空の状態です。
+- 現在オープン中のIssueはありません。
+- 新規のIssueが作成されるまで、既存機能の保守やテストの充実に努めます。
+- プロジェクトのコードベースやドキュメントの整理を継続して実施します。
 
 ## 次の一手候補
-1. リポジトリリスト生成機能のテストコード追加 ([Issue #22](../issue-notes/22.md))
-   - 最初の小さな一歩: `tests/test_repository_processor.py` ファイルのテストケースを確認し、未カバーの関数に対するテストケースを1つ追加する
+1. リポジトリ一覧生成スクリプトのテスト拡充 ([Issue #22](../issue-notes/22.md))
+   - 最初の小さな一歩: `tests/test_repository_processor.py` ファイルのテストケースを精査し、エッジケースのモック追加や網羅性の確認を行う
    - Agent実行プロンプト:
      ```
-     対象ファイル: `tests/test_repository_processor.py`
+     対象ファイル: `tests/test_repository_processor.py` と `src/generate_repo_list/repository_processor.py`
 
-     実行内容: `src/generate_repo_list/repository_processor.py` の処理ロジックに対する現在のテストカバレッジを分析し、不足しているエッジケースのテストケースを追加してください。
+     実行内容: `repository_processor.py` の例外処理および処理フローを分析し、`test_repository_processor.py` における不足しているテストケースを特定の上、追加すべきテスト項目のリストをmarkdown形式で出力してください。
 
-     確認事項: 作業前に既存のテストが正常に実行できること（pytest等）を確認してください。
+     確認事項: 作業前に既存のテスト実行環境（pytest）が正常に動作するか確認してください。
 
-     期待する出力: 追加されたテストケースを含む `tests/test_repository_processor.py` の差分、およびテスト実行結果をmarkdown形式で出力してください。
+     期待する出力: 不足しているテストケースの洗い出し結果および、追加すべきテストコードの断片を含むマークダウン形式の提案書を生成してください。
      ```
 
-2. リポジトリ一覧生成スクリプトのパフォーマンス分析 ([Issue #22](../issue-notes/22.md))
-   - 最初の小さな一歩: `src/generate_repo_list/generate_repo_list.py` の処理フローにおけるボトルネックになりそうな箇所を特定する
-   - Agent実行プロンプト:
-     ```
-     対象ファイル: `src/generate_repo_list/generate_repo_list.py` と `src/generate_repo_list/repository_processor.py`
-
-     実行内容: リポジトリ一覧を生成する際の一連の処理フローを分析し、外部APIフェッチやファイル入出力におけるパフォーマンスのボトルネックと改善案を洗い出してください。
-
-     確認事項: 既存のスクリプトの動作仕様や依存関係を変更しないように注意してください。
-
-     期待する出力: ボトルネックの分析結果と改善提案をmarkdown形式で出力してください。
-     ```
-
-3. 大ファイルチェック機能の設定ファイル確認 ([Issue #22](../issue-notes/22.md))
-   - 最初の小さな一歩: `.github_automation/check_large_files/check-large-files.toml` の設定内容を読み込み、バリデーションルールを確認する
+2. 大規模ファイルチェック機能の設定見直しと最適化
+   - 最初の小さな一歩: `.github_automation/check_large_files/check-large-files.toml` の設定内容を確認する
    - Agent実行プロンプト:
      ```
      対象ファイル: `.github_automation/check_large_files/check-large-files.toml` と `.github_automation/check_large_files/scripts/check_large_files.py`
 
-     実行内容: TOML設定ファイルで定義されているサイズ制限や除外ルールの項目を分析し、スクリプト側で正しく解釈されているかを検証してください。
+     実行内容: 設定ファイルとスクリプトの連携部分を分析し、設定項目の妥当性と拡張性の観点から改善点をマークダウン形式でまとめてください。
 
-     確認事項: 設定ファイルのスキーマ変更を行わない範囲で検証を進めてください。
+     確認事項: 既存の巨大ファイル検出ワークフローやテストスクリプト（`tests/test_check_large_files.py`）への影響を確認してください。
 
-     期待する出力: 設定項目の解釈状況と確認結果をmarkdown形式で出力してください。
+     期待する出力: 設定項目の見直し案と、スクリプト側の改善提案を含む分析レポートをmarkdown形式で出力してください。
      ```
 
+3. プロジェクト概要・ドキュメント生成ロジックの確認
+   - 最初の小さな一歩: `debug_project_overview.py` および関連スクリプトの実行確認を行う
+   - Agent実行プロンプト:
+     ```
+     対象ファイル: `debug_project_overview.py` と `test_project_overview.py`
+
+     実行内容: プロジェクト概要のデータ取得と出力処理の流れを分析し、デバッグスクリプトの役割と改善可能性を検証してください。
+
+     確認事項: ドキュメント生成に関する他のスクリプトやテンプレートファイルとの依存関係を確認してください。
+
+     期待する出力: デバッグスクリプトの動作検証結果と、コードの保守性を高めるためのリファクタリング提案をmarkdown形式で出力してください。
+
 ---
-Generated at: 2026-12-04 07:09:52 JST
+Generated at: 2026-12-05 07:07:34 JST
