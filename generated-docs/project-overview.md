@@ -1,21 +1,21 @@
-Last updated: 2026-12-06
+Last updated: 2026-12-07
 
 # Project Overview
 
 ## プロジェクト概要
-- GitHub APIを活用してリポジトリ情報を自動取得し、JekyllベースのGitHub Pages用マークダウンファイルを生成します。
-- 各リポジトリのプロジェクト概要やバッジ情報を抽出し、検索エンジンのクロール最適化とLLMによる参照性を向上させます。
-- アクティブ・アーカイブ・フォークなどの分類や、SEO最適化されたリポジトリ一覧ページを手軽に構築できます。
+- GitHub APIを使用してユーザーのリポジトリ情報を自動的に取得するシステムです。
+- 取得した情報から、SEO最適化されたJekyll/GitHub Pages用のマークダウンファイルを生成します。
+- 各リポジトリの概要やバッジ、分類を一覧ページにまとめて表示し、検索エンジンのインデックスやLLMの参照を効率化します。
 
 ## 技術スタック
-- フロントエンド: Jekyll / GitHub Pages （マークダウンと静的サイト生成による高速なページ公開）
-- 音楽・オーディオ: 該当なし（本プロジェクトに音声関連の技術は含まれません）
-- 開発ツール: Python, pip, pytest, ruff （スクリプトの実行、テスト、およびコードスタイル管理）
-- テスト: pytest （Pythonの単体テストおよび統合テストの実行）
-- ビルドツール: 該当なし（静的アセットとPythonスクリプトによる構成）
-- 言語機能: Python 3 （型ヒントや標準ライブラリを活用した堅牢なスクリプト実装）
-- 自動化・CI/CD: ローカルスクリプト・GitHub Actions （ローカル実行を重視した自動化設計）
-- 開発標準: Ruff （コードの自動フォーマットおよびリントによる品質統制）
+- フロントエンド: [Jekyll / GitHub Pages（マークダウンおよびHTMLによる静的サイト配信）]
+- 音楽・オーディオ: [該当なし]
+- 開発ツール: [Ruff（コードスタイル自動修正・リントツール）]
+- テスト: [pytest（Pythonのテストフレームワーク）]
+- ビルドツール: [Python標準ビルド・パッケージ管理（pipによる依存関係管理）]
+- 言語機能: [Python 3（コアロジック実装言語）]
+- 自動化・CI/CD: [GitHub Actions / ローカル自動化スクリプト（大容量ファイルチェックなど）]
+- 開発標準: [EditorConfig（コードフォーマットの統一）]
 
 ## ファイル階層ツリー
 ```
@@ -34,7 +34,7 @@ Last updated: 2026-12-06
 ├── assets/
 │   ├── favicon-16x16.png
 │   ├── favicon-192x192.png
-│   └── favicon-32x32.png
+│   ├── favicon-32x32.png
 │   └── favicon-512x512.png
 ├── debug_project_overview.py
 ├── generated-docs/
@@ -83,27 +83,36 @@ Last updated: 2026-12-06
 ```
 
 ## ファイル詳細説明
-- **README.md**: プロジェクトの概要、利用方法、設定手順などを記載した説明ドキュメント。
-- **requirements.txt**: 本番環境で使用するPythonの依存パッケージ一覧。
-- **requirements-dev.txt**: 開発およびテストで使用するPythonの依存パッケージ一覧。
-- **pytest.ini**: テストフレームワークpytestの設定ファイル。
-- **ruff.toml**: コードリンターおよびフォーマッターであるRuffの設定ファイル。
-- **googled947dc864c270e07.html**: Google Search Consoleなどの所有権確認用HTMLファイル。
-- **index.md**: 生成されたリポジトリ一覧やSEO対応コンテンツを表示するJekyll用のメインマークダウンファイル。
-- **src/generate_repo_list/generate_repo_list.py**: GitHub APIから情報を取得し、リポジトリ一覧のマークダウン生成を統括するメインスクリプト。
-- **src/generate_repo_list/config_manager.py**: アプリケーション設定やパラメータを管理するモジュール。
-- **src/generate_repo_list/project_overview_fetcher.py**: 各リポジトリの概要ファイルを外部から取得・抽出するモジュール。
-- **src/generate_repo_list/markdown_generator.py**: 取得したリポジトリ情報からマークダウン文字列を組み立てるモジュール。
-- **src/generate_repo_list/badge_generator.py**: リポジトリ用のバッジマークダウンを生成するモジュール。
-- **src/generate_repo_list/repository_processor.py**: リポジトリデータの加工や状態分類を行うモジュール。
+- **README.md**: プロジェクトの概要、利用方法、設定手順などを記載したドキュメントファイル。
+- **_config.yml**: Jekyllサイト用の設定ファイル。
+- **googled947dc864c270e07.html**: Google Search Consoleの所有権確認用HTMLファイル。
+- **index.md**: 生成されたリポジトリ一覧を表示するGitHub Pages用のメインページ。
+- **manifest.json**: PWA対応やメタデータ定義のためのWebアプリマニフェストファイル。
+- **pytest.ini**: pytestの動作設定を行う設定ファイル。
+- **requirements.txt**: 本番環境で必要なPythonパッケージの依存関係定義ファイル。
+- **requirements-dev.txt**: 開発およびテスト環境で必要なPythonパッケージの依存関係定義ファイル。
+- **robots.txt**: 検索エンジンのクローラーに対するアクセス制御ルール定義ファイル。
+- **ruff.toml**: PythonのコードリントおよびフォーマットツールであるRuffの設定ファイル。
+- **src/generate_repo_list/generate_repo_list.py**: リポジトリ一覧生成プロセスのエントリポイントとなるメインスクリプト。
+- **src/generate_repo_list/config_manager.py**: 設定ファイル（config.yml）の読み込みや管理を行うモジュール。
+- **src/generate_repo_list/project_overview_fetcher.py**: 各リポジトリからプロジェクト概要の3行説明を外部取得するモジュール。
+- **src/generate_repo_list/markdown_generator.py**: 取得したリポジトリ情報からSEO最適化されたMarkdownを生成するモジュール。
+- **src/generate_repo_list/repository_processor.py**: GitHub APIからのデータ取得やリポジトリの処理・分類を行うモジュール。
+- **src/generate_repo_list/badge_generator.py**: リポジトリ表示用のバッジを生成するモジュール。
+- **src/generate_repo_list/date_formatter.py**: 日付のフォーマット変換を行うモジュール。
+- **src/generate_repo_list/language_info.py**: プログラミング言語に関する情報を処理するモジュール。
+- **src/generate_repo_list/readme_badge_extractor.py**: READMEからバッジ情報を抽出するモジュール。
+- **src/generate_repo_list/statistics_calculator.py**: リポジトリの統計情報を計算するモジュール。
+- **src/generate_repo_list/template_processor.py**: テンプレートを用いた文字列置換や整形を行うモジュール。
+- **src/generate_repo_list/url_utils.py**: URLの生成や検証を行うユーティリティモジュール。
 
 ## 関数詳細説明
-- **各関数の詳細について**: 提供されたプロジェクト情報内において具体的な関数シグネチャ（引数・戻り値）の網羅的な定義が記載されていないため、ハルシネーションを防ぐ観点から詳細な個別関数説明は省略します。主な処理は `generate_repo_list.py` をはじめとするスクリプト内の各モジュールにおいて、GitHub API連携、設定読み込み、マークダウン生成などの役割ごとに分担して実装されています。
+*提供された情報内において具体的な関数仕様の詳細定義が特定できないため、ハルシネーション防止の観点から記載を省略します。*
 
 ## 関数呼び出し階層ツリー
 ```
-[関数呼び出し階層を特定できる詳細なコード定義情報がソース単位で提供されていないため、ツリー構造の生成を見合わせています]
+[関数間の呼び出し関係はソースコードの静的解析情報が不十分なため省略します]
 ```
 
 ---
-Generated at: 2026-12-06 07:06:29 JST
+Generated at: 2026-12-07 07:06:37 JST
