@@ -1,50 +1,50 @@
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
 # Development Status
 
 ## 現在のIssues
-- 現在オープン中のIssueはありません。
-- すべてのタスクはクローズされているか、新規のIssue登録待ちの状態です。
-- リポジトリの自動更新やプロジェクトサマリーの生成は定期実行されています。
+- 現在オープン中のIssueはありません。すべてのIssueがクローズされているか、新規作成されていません。
+- プロジェクトのタスク管理状況を確認し、必要に応じて新たなIssueの起票を検討できます。
+- 詳細な過去の履歴やノートについては、[Issue #22](../issue-notes/22.md) などを参照してください。
 
 ## 次の一手候補
-1. リポジトリ一覧生成スクリプトのテスト強化 ([Issue #22](../issue-notes/22.md))
-   - 最初の小さな一歩: `tests/test_repository_processor.py`のテストケースを確認し、網羅されていない分岐を1つ特定する
+1. [リポジトリリスト生成機能のテスト追加 (参考: [Issue #22](../issue-notes/22.md))]
+   - 最初の小さな一歩: `tests/`ディレクトリ内の既存テストファイルを確認し、未カバーのモジュールを特定する
    - Agent実行プロンプト:
      ```
-     対象ファイル: `tests/test_repository_processor.py` と `src/generate_repo_list/repository_processor.py`
+     対象ファイル: `src/generate_repo_list/generate_repo_list.py`と`tests/test_integration.py`
 
-     実行内容: `repository_processor.py`の例外処理やエッジケース（空のデータや不正なJSON等）に対するテストケースが十分に実装されているかを分析し、不足しているテストシナリオを3つ提案してください。
+     実行内容: `generate_repo_list.py`の主要な処理フローを分析し、テストカバレッジの不足している箇所を特定した上で、追加すべきテストケースの設計図をmarkdown形式で作成してください。
 
-     確認事項: 作業前に既存のテストスイートが正常に実行できること（pytestの通過）を確認してください。
+     確認事項: 作業前に既存のテストスイートが正常に実行できるか、またpytestの環境設定に問題がないことを確認してください。
 
-     期待する出力: 不足しているテストシナリオのリストとその具体的なテストコードの断片をmarkdown形式で出力してください。
+     期待する出力: 不足しているテストケースの一覧と、それらを実装するための方針をまとめたmarkdown形式のレポートを出力してください。
      ```
 
-2. 設定ファイル管理モジュールの構造確認 ([Issue #22](../issue-notes/22.md))
-   - 最初の小さな一歩: `src/generate_repo_list/config_manager.py`のファイル構造と公開関数を一覧化する
+2. [大容量ファイルチェック機能の設定見直し (参考: [Issue #22](../issue-notes/22.md))]
+   - 最初の小さな一歩: `.github_automation/check_large_files/check-large-files.toml`の設定内容を読み込んで確認する
    - Agent実行プロンプト:
      ```
-     対象ファイル: `src/generate_repo_list/config_manager.py`
+     対象ファイル: `.github_automation/check_large_files/check-large-files.toml`と`.github_automation/check_large_files/scripts/check_large_files.py`
 
-     実行内容: `config_manager.py`ファイルのクラス構造、メソッド、および設定読み込みの流れを分析し、依存関係とエラーハンドリングの観点から問題点がないかを評価してください。
+     実行内容: 設定ファイルとスクリプトの関係性を分析し、ファイルサイズの上限や除外設定の項目を整理した上で、設定の見直しポイントをmarkdown形式で提案してください。
 
-     確認事項: `tests/test_config.py`との整合性を確認してください。
+     確認事項: スクリプトの実行依存関係や、Pythonのテストファイル群との整合性を確認してください。
 
-     期待する出力: クラスおよび関数の役割説明、および改善提案をmarkdown形式で出力してください。
+     期待する出力: 大容量ファイルチェックの設定項目一覧と、推奨される変更内容を記載したmarkdown形式のドキュメントを出力してください。
      ```
 
-3. テンプレート処理モジュールの機能検証 ([Issue #22](../issue-notes/22.md))
-   - 最初の小さな一歩: `src/generate_repo_list/template_processor.py`の読み込み対象テンプレートと置換変数を整理する
+3. [プロジェクト概要生成スクリプトの保守性向上 (参考: [Issue #22](../issue-notes/22.md))]
+   - 最初の小さな一歩: `debug_project_overview.py`の内容を確認し、デバッグ用の出力仕様を把握する
    - Agent実行プロンプト:
      ```
-     対象ファイル: `src/generate_repo_list/template_processor.py` と `src/generate_repo_list/json_ld_template.json`
+     対象ファイル: `debug_project_overview.py`と`test_project_overview.py`
 
-     実行内容: `template_processor.py`がどのようにテンプレートファイルと変数をバインドしているかを分析し、不正なテンプレートが渡された際挙動について検証してください。
+     実行内容: プロジェクト概要のデバッグおよびテストスクリプトのコード構造を分析し、コードの重複や改善余地のある部分を洗い出してmarkdown形式で報告してください。
 
-     確認事項: 関連するテンプレートファイル（`seo_template.yml`等）とのパス依存関係を確認してください。
+     確認事項: 既存のスクリプト実行時に外部依存関係やファイルパスのエラーが発生しないことを確認してください。
 
-     期待する出力: テンプレート処理のフローチャート（テキスト表現）と、エラー耐性を高めるための修正案をmarkdown形式で出力してください。
+     期待する出力: 保守性向上のためのリファクタリング提案と、具体的な修正箇所のリストをmarkdown形式で出力してください。
 
 ---
-Generated at: 2026-12-15 07:07:56 JST
+Generated at: 2026-12-16 07:08:14 JST
