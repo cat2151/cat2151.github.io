@@ -9,7 +9,7 @@ author: "cat2151"
 canonical_url: "https://cat2151.github.io/"
 og_title: |
   cat2151's GitHub Repository List
-og_description: "Featuring 116 projects (⭐61 stars). Open source project collection using diverse technologies including Rust、JavaScript、TypeScript."
+og_description: "Featuring 117 projects (⭐61 stars). Open source project collection using diverse technologies including Rust、JavaScript、TypeScript."
 og_image: "https://cat2151.github.io/assets/favicon-512x512.png"
 og_type: "website"
 og_locale: "ja_JP"
@@ -18,7 +18,7 @@ og_site_name: |
 twitter_card: "summary_large_image"
 twitter_title: |
   cat2151's GitHub Repository List
-twitter_description: "Featuring 116 projects (⭐61 stars). Open source project collection using diverse technologies including Rust、JavaScript、TypeScript."
+twitter_description: "Featuring 117 projects (⭐61 stars). Open source project collection using diverse technologies including Rust、JavaScript、TypeScript."
 twitter_image: "https://cat2151.github.io/assets/favicon-512x512.png"
 dns_prefetch: [//github.com, //avatars.githubusercontent.com, //img.shields.io]
 preconnect: [//fonts.googleapis.com, //fonts.gstatic.com]
@@ -47,10 +47,10 @@ json_ld: |
       "name": "cat2151",
       "url": "https://cat2151.github.io/",
       "sameAs": "https://github.com/cat2151",
-      "description": "Programmer and developer. Publishing 116 open source projects.",
+      "description": "Programmer and developer. Publishing 117 open source projects.",
       "image": "https://cat2151.github.io/assets/favicon-512x512.png"
     },
-    "description": "Featuring 116 projects (⭐61 stars). Open source project collection using diverse technologies including Rust、JavaScript、TypeScript.",
+    "description": "Featuring 117 projects (⭐61 stars). Open source project collection using diverse technologies including Rust、JavaScript、TypeScript.",
     "url": "https://cat2151.github.io/",
     "name": "cat2151's GitHub Repository List"
   }
@@ -58,7 +58,7 @@ json_ld: |
 
 # cat2151's Open Source Projects
 
-Last Updated: 2026-12-19 (UTC) / 2026-12-20 (JST)
+Last Updated: 2026-12-20 (UTC) / 2026-12-21 (JST)
 
 ## 📋 Table of Contents
 
@@ -71,11 +71,11 @@ Last Updated: 2026-12-19 (UTC) / 2026-12-20 (JST)
 
 ## 📊 Project Statistics
 
-![Repositories](https://img.shields.io/badge/Total Repositories-116-blue) ![Active](https://img.shields.io/badge/Active-88-green) ![Archived](https://img.shields.io/badge/Archived-23-yellow) ![Forks](https://img.shields.io/badge/Forks-5-purple) ![Stars](https://img.shields.io/badge/Total Stars-61-gold)
+![Repositories](https://img.shields.io/badge/Total Repositories-117-blue) ![Active](https://img.shields.io/badge/Active-89-green) ![Archived](https://img.shields.io/badge/Archived-23-yellow) ![Forks](https://img.shields.io/badge/Forks-5-purple) ![Stars](https://img.shields.io/badge/Total Stars-61-gold)
 
 ### Core Technologies
 
-![Rust](https://img.shields.io/badge/Rust-28_(24.1%25)-dea584?style=flat&logo=rust) ![JavaScript](https://img.shields.io/badge/JavaScript-24_(20.7%25)-f1e05a?style=flat&logo=javascript) ![TypeScript](https://img.shields.io/badge/TypeScript-16_(13.8%25)-3178c6?style=flat&logo=typescript) ![Python](https://img.shields.io/badge/Python-15_(12.9%25)-3572A5?style=flat&logo=python) ![HTML](https://img.shields.io/badge/HTML-6_(5.2%25)-e34c26?style=flat&logo=html5)
+![Rust](https://img.shields.io/badge/Rust-29_(24.8%25)-dea584?style=flat&logo=rust) ![JavaScript](https://img.shields.io/badge/JavaScript-24_(20.5%25)-f1e05a?style=flat&logo=javascript) ![TypeScript](https://img.shields.io/badge/TypeScript-16_(13.7%25)-3178c6?style=flat&logo=typescript) ![Python](https://img.shields.io/badge/Python-15_(12.8%25)-3572A5?style=flat&logo=python) ![HTML](https://img.shields.io/badge/HTML-6_(5.1%25)-e34c26?style=flat&logo=html5)
 
 
 ---
@@ -83,6 +83,15 @@ Last Updated: 2026-12-19 (UTC) / 2026-12-20 (JST)
 ## 🚀 Active Development
 
 *注意: 一部のプロジェクトには「Project Highlights」セクションが含まれていますが、これらはAIが自動生成した内容であり、不正確な場合があります。*
+
+## [audio-plugin-keyboard](https://cat2151.github.io/audio-plugin-keyboard/)
+PCキーボードでオーディオプラグインを鳴らす軽量アプリ
+
+<a href="https://cat2151.github.io/audio-plugin-keyboard/README.ja.html"><img src="https://img.shields.io/badge/🇯🇵-Japanese-red.svg"></a> ![GitHub Pages](https://img.shields.io/badge/GitHub_Pages-Available-brightgreen) ![Rust](https://img.shields.io/badge/Rust-dea584?style=flat&logo=rust)
+
+- **Repository**: [https://github.com/cat2151/audio-plugin-keyboard](https://github.com/cat2151/audio-plugin-keyboard)
+- **GitHub Pages**: [https://cat2151.github.io/audio-plugin-keyboard/](https://cat2151.github.io/audio-plugin-keyboard/)
+- 📅 2026-12-20 (UTC) / 2026-12-20 (JST)
 
 ## [mascot-render-server](https://cat2151.github.io/mascot-render-server/)
 
@@ -170,9 +179,9 @@ GitHub Pages サイト用のリポジトリ一覧自動生成システム
 - **GitHub Pages**: [https://cat2151.github.io/cat2151.github.io/](https://cat2151.github.io/cat2151.github.io/)
 
 ### Project Highlights
-- GitHub APIを活用してリポジトリ情報を自動取得し、JekyllベースのGitHub Pages用マークダウンファイルを生成します。
-- 各リポジトリのプロジェクト概要やバッジ情報を抽出し、検索エンジンのインデックス最適化をサポートします。
-- 検索エンジン経由のクロール性を高めることで、LLMなどの外部ツールからのリポジトリ参照をスムーズにします。
+- GitHub APIを使用してユーザーのリポジトリ情報を自動的に取得し、JekyllベースのGitHub Pages用にSEO最適化されたマークダウン一覧を生成します。
+- 各リポジトリの `generated-docs/project-overview.md` から3行のプロジェクト説明を自動取得して一覧に組み込みます。
+- 生成されたリポジトリ一覧ページにより、検索エンジンのインデックス登録を促進し、LLM等の外部ツールによるリポジトリ参照を効率化します。
 - 📅 2026-11-11 (UTC) / 2026-11-12 (JST)
 
 ## [cat-task-manager](https://cat2151.github.io/cat-task-manager/)
