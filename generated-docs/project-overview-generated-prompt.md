@@ -1,4 +1,4 @@
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
 
 # プロジェクト概要生成プロンプト（来訪者向け）
@@ -275,4 +275,4 @@ src/generate_repo_list/json_ld_template.json
 
 
 ---
-Generated at: 2026-12-22 07:06:43 JST
+Generated at: 2026-12-23 07:06:56 JST
