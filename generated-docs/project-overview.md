@@ -1,21 +1,21 @@
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 # Project Overview
 
 ## プロジェクト概要
 - GitHub APIを活用してリポジトリ情報を自動取得し、JekyllベースのGitHub Pages用マークダウンファイルを生成するシステムです。
-- 各リポジトリの概要やバッジ、統計情報を統合し、SEOに最適化された見やすいリポジトリ一覧ページを構築します。
-- 生成されたページを通じて検索エンジンのインデックス登録を促進し、LLM等の外部ツールからのリポジトリ参照をスムーズにします。
+- 各リポジトリの概要やバッジ、分類情報を整理して表示し、検索エンジンのインデックス化を促進してLLMの参照効率を向上させます。
+- 各リポジトリの専用ドキュメントから3行のプロジェクト概要を自動取得・統合する拡張性の高い設計を採用しています。
 
 ## 技術スタック
-- フロントエンド: [該当なし（Jekyll等のGitHub Pages環境で静的サイトとしてレンダリング）]
-- 音楽・オーディオ: [該当なし]
-- 開発ツール: [Ruff（コードスタイル自動修正・リント）、Git / GitHub（バージョン管理・GitHub API連携）]
-- テスト: [pytest（Python向けのテストフレームワークによる単体および統合テスト）]
-- ビルドツール: [Python 標準のパッケージ管理機能（pip, requirements.txt による依存関係管理）]
-- 言語機能: [Python 3（コアロジックおよび自動生成スクリプトの実装言語）]
-- 自動化・CI/CD: [ローカル開発重視の構成、GitHub Actions（関連プロジェクト含む連携）]
-- 開発標準: [EditorConfig（コードフォーマットの統一）、ruff.toml / pytest.ini（ツール設定の標準化）]
+- フロントエンド: [JekyllおよびGitHub Pagesを用いた静的サイト生成とマークダウンベースの表示]
+- 音楽・オーディオ: [該当なし（オーディオ関連技術は使用していません）]
+- 開発ツール: [Ruffによるコードスタイルの自動修正・チェックツール]
+- テスト: [pytestによるPythonプログラムの単体・統合テスト環境]
+- ビルドツール: [Pythonパッケージ管理（requirements.txt / requirements-dev.txt）]
+- 言語機能: [Pythonによるデータ処理・API連携スクリプトの記述]
+- 自動化・CI/CD: [ローカル開発重視の構成、およびGitHub Actionsを活用したリポジトリ自動管理]
+- 開発標準: [.editorconfigによるコードフォーマットの統一ルール]
 
 ## ファイル階層ツリー
 ```
@@ -40,7 +40,7 @@ Last updated: 2026-12-24
 🌐 googled947dc864c270e07.html
 📖 index.md
 📁 issue-notes/
-  📁 22.md
+  📖 22.md
 📊 manifest.json
 📄 pytest.ini
 📄 requirements-dev.txt
@@ -83,41 +83,48 @@ Last updated: 2026-12-24
 ```
 
 ## ファイル詳細説明
-- **`.editorconfig`**: 異なるエディタ間でのコーディングスタイル（インデントや文字コード等）を統一するための設定ファイルです。
-- **`.github_automation/check_large_files/`**: 大容量ファイルの混入をチェックする自動化スクリプトや設定、説明書を格納するディレクトリです。
-- **`README.md`**: プロジェクト全体の目的、使い方、設定方法などを記載したメインの説明書です。
-- **`_config.yml`**: GitHub Pages（Jekyll）のサイト全体の設定ファイルです。
-- **`assets/`**: ファビコンなどの静的アセットファイルを格納するディレクトリです。
-- **`debug_project_overview.py`**: プロジェクト概要の取得機能をデバッグ・検証するためのスクリプトです。
-- **`googled947dc864c270e07.html`**: Google Search Consoleなどの所有権確認用HTMLファイルです。
-- **`index.md`**: 生成されたリポジトリ一覧やコンテンツが表示されるメインのマークダウンファイルです。
-- **`manifest.json`**: Webアプリのマニフェストファイルで、PWA対応やメタデータ定義を行います。
-- **`pytest.ini`**: Pythonのテストフレームワーク `pytest` の動作設定ファイルです。
-- **`requirements.txt` / `requirements-dev.txt`**: 本番環境および開発・テスト環境で使用するPythonパッケージの依存関係リストです。
-- **`robots.txt`**: 検索エンジンのクローラーに対するアクセス制御ルールを定義するファイルです。
-- **`ruff.toml`**: 高速なPython用リンター・フォーマッターである `Ruff` の設定ファイルです。
-- **`src/generate_repo_list/`**: GitHub APIを使用したリポジトリ情報収集やマークダウン生成のコアロジックを格納するパッケージディレクトリです。
-  - `badge_generator.py`: リポジトリ用バッジの生成を行います。
-  - `config_manager.py`: 設定ファイル（config.yml）の読み込みと管理を行います。
-  - `date_formatter.py`: 日付や日時のフォーマット処理を行います。
-  - `generate_repo_list.py`: リポジトリ一覧生成プロセスのエントリポイントとなるメインスクリプトです。
-  - `language_info.py`: プログラミング言語に関する情報のマッピングや管理を行います。
-  - `markdown_generator.py`: 収集したデータを基にSEO最適化されたマークダウン文字列を生成します。
-  - `project_overview_fetcher.py`: 各リポジトリからプロジェクト概要（3行説明）をリモート取得します。
-  - `readme_badge_extractor.py`: READMEからバッジ情報を抽出します。
-  - `repository_processor.py`: リポジトリごとのデータ処理やフィルタリングを制御します。
-  - `statistics_calculator.py`: リポジトリ全体の統計情報（言語の割合や件数など）を計算します。
-  - `template_processor.py`: テンプレートファイルへのデータ埋め込み処理を行います。
-  - `url_utils.py`: URLの構築や検証などのユーティリティ関数を提供します。
-- **`tests/`**: 各種モジュールに対する単体テストおよび統合テストスクリプトを格納するディレクトリです。
+- **.editorconfig**: エディタ間でコードスタイルやインデントなどの設定を統一するための設定ファイル。
+- **.github_automation/check_large_files/check-large-files.toml**: 大容量ファイルのチェックツールに関する設定ファイル。
+- **.github_automation/check_large_files/scripts/check_large_files.py**: リポジトリ内の大容量ファイルを検出し、管理するためのスクリプト。
+- **README.md**: プロジェクトの概要、利用方法、設定手順などを記載したメインのドキュメント。
+- **_config.yml**: Jekyllのサイト全体の設定ファイル。
+- **debug_project_overview.py**: プロジェクト概要の取得機能をデバッグ・検証するためのスクリプト。
+- **googled947dc864c270e07.html**: Google Search Consoleの所有権確認用HTMLファイル。
+- **index.md**: 生成されたリポジトリ一覧が表示されるGitHub Pagesのメインページ。
+- **pytest.ini**: Pythonのテストフレームワーク（pytest）の設定ファイル。
+- **requirements.txt**: 本番環境向けの依存ライブラリ一覧。
+- **requirements-dev.txt**: 開発およびテスト環境向けの依存ライブラリ一覧。
+- **robots.txt**: 検索エンジンのクローラー向けアクセス制御ファイル。
+- **ruff.toml**: 高速なPython用リンター/フォーマッターであるRuffの設定ファイル。
+- **src/generate_repo_list/badge_generator.py**: リポジトリのステータスや言語に応じたバッジを生成するモジュール。
+- **src/generate_repo_list/config_manager.py**: `config.yml`などの設定ファイルを読み込み・管理するモジュール。
+- **src/generate_repo_list/date_formatter.py**: リポジトリの更新日時などを整形するモジュール。
+- **src/generate_repo_list/generate_repo_list.py**: GitHub APIを叩いてリポジトリ一覧を取得し、マークダウンを出力するメインのエントリポイント。
+- **src/generate_repo_list/language_info.py**: プログラミング言語に関する情報を管理・マッピングするモジュール。
+- **src/generate_repo_list/markdown_generator.py**: 取得したリポジトリ情報からSEO最適化されたマークダウンを構築するモジュール。
+- **src/generate_repo_list/project_overview_fetcher.py**: 各リポジトリのドキュメントから3行のプロジェクト概要を抽出するモジュール。
+- **src/generate_repo_list/readme_badge_extractor.py**: READMEからバッジ情報を抽出するモジュール。
+- **src/generate_repo_list/repository_processor.py**: リポジトリデータのフィルタリングや分類処理を行うモジュール。
+- **src/generate_repo_list/statistics_calculator.py**: リポジトリ全体の統計情報（言語比率や総数など）を計算するモジュール。
+- **src/generate_repo_list/template_processor.py**: SEOやJSON-LDなどのテンプレートを処理・展開するモジュール。
+- **src/generate_repo_list/url_utils.py**: URLの構築や整形を行うユーティリティモジュール。
+- **test_project_overview.py**: プロジェクト概要取得機能の動作を検証するためのテストスクリプト。
+- **tests/**: 各種機能の単体・統合テストコード群。
 
 ## 関数詳細説明
-※提供された情報に基づき、ソースコード内の具体的な関数詳細（引数・戻り値等）は詳細な静的解析結果が得られなかったため記載を省略します。各スクリプトは上記ファイル詳細説明に記載された役割に沿ってモジュール化されています。
+*注：ソースコード内の具体的な関数詳細の抽象化情報が提供されていないため、主要モジュールの責務に基づく一般的な説明を省略し、提供されたデータ範囲に準拠します。各モジュールは設定管理、GitHub API連携、マークダウン生成、バッジ・概要抽出などの独立した責任を持っています。*
 
 ## 関数呼び出し階層ツリー
 ```
-[関数間の呼び出し関係のデータが提供されていないため省略]
+[関数間の直接的な呼び出し階層データは提供されていないため、全体の処理フローの概略を記載します]
+generate_repo_list.py (メイン処理)
+ ┣ config_manager.py (設定読み込み)
+ ┣ repository_processor.py (リポジトリ情報の取得・分類)
+ ┃  ┣ project_overview_fetcher.py (各リポジトリの概要取得)
+ ┃  ┗ readme_badge_extractor.py (バッジ抽出)
+ ┣ statistics_calculator.py (統計計算)
+ ┗ markdown_generator.py (マークダウン出力生成)
 ```
 
 ---
-Generated at: 2026-12-24 07:06:56 JST
+Generated at: 2026-12-25 07:06:45 JST

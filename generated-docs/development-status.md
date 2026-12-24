@@ -1,50 +1,50 @@
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 # Development Status
 
 ## 現在のIssues
-- 現在オープン中のIssueはありません ([Issue #22](../issue-notes/22.md) などの過去のIssueはクローズ済みです)
-- 新規のタスクや不具合報告のIssueは現在存在しない状態です
-- リポジトリの自動更新やプロジェクトサマリーの定期生成のみが稼働しています
+- 現在オープン中のIssueはありません（すべてのIssueが完了または未登録の状態です）。
+- プロジェクトは安定稼働しており、定期的なリポジトリリストの自動更新やプロジェクトサマリーの生成が正常に行われています。
+- 新規のタスクや機能追加が必要な場合は、新規Issueを作成してタスク管理を行うことができます。
 
 ## 次の一手候補
-1. リポジトリリスト生成機能のテスト強化 ([Issue #22](../issue-notes/22.md))
-   - 最初の小さな一歩: `tests/test_repository_processor.py` ファイルを開き、既存のテストケースの網羅性を確認する
+1. リポジトリリスト生成機能のテスト強化 ([Issue #22](../issue-notes/22.md) 関連)
+   - 最初の小さな一歩: `tests/` ディレクトリ内の既存テストファイルの実行結果を確認し、未カバーのコード領域を特定する
    - Agent実行プロンプト:
      ```
-     対象ファイル: `tests/test_repository_processor.py`
+     対象ファイル: `src/generate_repo_list/generate_repo_list.py` と `tests/test_integration.py`
 
-     実行内容: `tests/test_repository_processor.py`ファイルのテストケースを分析し、未カバーのエッジケース（異常系や境界値）を洗い出した上で、pytest形式の追加テストコード案をmarkdown形式で出力してください。
+     実行内容: `src/generate_repo_list/generate_repo_list.py` の主要な関数のユニットテストカバレッジを分析し、不足しているテストケースの観点をmarkdown形式でリストアップしてください。
 
-     確認事項: 作業前に既存のテスト実行コマンド（pytest）が正常にパスすること、および依存するモジュールとの整合性を確認してください。
+     確認事項: 作業前に既存のpytest環境が正常に動作するか確認してください（`pytest`コマンドの実行）。
 
-     期待する出力: 追加すべきテストケースのリストと、具体的なPythonのテストコードをmarkdown形式で生成してください。
+     期待する出力: 不足しているテストケースの観点と、追加すべきテストコードの提案を包含したmarkdown形式のレポートを生成してください。
      ```
 
-2. 設定ファイル管理の検証 ([Issue #22](../issue-notes/22.md))
-   - 最初の小さな一歩: `src/generate_repo_list/config_manager.py` ファイルの読み込み処理を確認する
+2. 設定ファイルおよび構成データのバリデーション強化 ([Issue #22](../issue-notes/22.md) 関連)
+   - 最初の小さな一歩: `src/generate_repo_list/config_manager.py` の読み込み処理とエラーハンドリング部分を確認する
    - Agent実行プロンプト:
      ```
-     対象ファイル: `src/generate_repo_list/config_manager.py`と`src/generate_repo_list/config.yml`
+     対象ファイル: `src/generate_repo_list/config_manager.py` と `src/generate_repo_list/config.yml`
 
-     実行内容: 設定ファイル（config.yml）の読み込みとバリデーション処理について、`config_manager.py`の実装を分析し、不正な設定値が渡された場合の挙動を確認してレポートをまとめてください。
+     実行内容: `src/generate_repo_list/config_manager.py` における設定ファイルの読み込みとバリデーション処理を分析し、不正な設定値が入力された場合の挙動を確認して問題点を洗い出してください。
 
-     確認事項: 設定ファイルのスキーマ変更や既存の設定項目への影響がないことを確認してください。
+     確認事項: 設定ファイルのスキーマや依存関係、および関連するテストファイル（`tests/test_config.py`）との整合性を確認してください。
 
-     期待する出力: 設定管理機能の分析結果と、エラーハンドリング改善のための提案をmarkdown形式で出力してください。
+     期待する出力: 設定バリデーションに関する改善点と、エラーハンドリングを強化するための具体的なコード修正案をmarkdown形式で出力してください。
      ```
 
-3. 統計カリキュレーターの精度向上 ([Issue #22](../issue-notes/22.md))
-   - 最初の小さな一歩: `src/generate_repo_list/statistics_calculator.py` の計算ロジックを読み込む
+3. プロジェクト概要・ドキュメント生成プロセスの確認 ([Issue #22](../issue-notes/22.md) 関連)
+   - 最初の小さな一歩: `debug_project_overview.py` および関連スクリプトの動作確認を行う
    - Agent実行プロンプト:
      ```
-     対象ファイル: `src/generate_repo_list/statistics_calculator.py`と`tests/conftest.py`
+     対象ファイル: `debug_project_overview.py` と `test_project_overview.py`
 
-     実行内容: 統計情報の計算ロジック（`statistics_calculator.py`）を分析し、データが空の場合や極端な数値が含まれる場合の耐障害性について検証してください。
+     実行内容: プロジェクト概要の生成スクリプトとデバッグスクリプトの連携フローを分析し、出力されるドキュメントの正確性とフォーマットの整合性を検証してください。
 
-     確認事項: 関連するテストファイルやデータ構造の定義を確認し、型ヒントやドキュメントの整合性を確認してください。
+     確認事項: 作業前に依存パッケージや実行環境（`requirements.txt`, `requirements-dev.txt`）に過不足がないことを確認してください。
 
-     期待する出力: 統計計算における潜在的な問題点と、その対策コードの提案をmarkdown形式で出力してください。
+     期待する出力: プロジェクト概要生成プロセスの分析結果と、ドキュメント自動生成における改善提案をmarkdown形式でまとめてください。
 
 ---
-Generated at: 2026-12-24 07:07:55 JST
+Generated at: 2026-12-25 07:06:41 JST
