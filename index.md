@@ -58,7 +58,7 @@ json_ld: |
 
 # cat2151's Open Source Projects
 
-Last Updated: 2026-12-25 (UTC) / 2026-12-26 (JST)
+Last Updated: 2026-12-26 (UTC) / 2026-12-27 (JST)
 
 ## 📋 Table of Contents
 
@@ -179,9 +179,9 @@ GitHub Pages サイト用のリポジトリ一覧自動生成システム
 - **GitHub Pages**: [https://cat2151.github.io/cat2151.github.io/](https://cat2151.github.io/cat2151.github.io/)
 
 ### Project Highlights
-- GitHub APIを使用してユーザーのリポジトリ情報を自動取得するシステムです。
-- 取得した情報をもとに、JekyllベースのGitHub Pagesサイト用のSEO最適化されたマークダウンを生成します。
-- 各リポジトリの概要やバッジ、分類情報を整理して一覧表示することで、検索エンジンのインデックス登録を促進します。
+- GitHub APIを活用してリポジトリ情報を自動取得し、JekyllベースのGitHub Pages用マークダウンファイルを生成するシステムです。
+- 各リポジトリの概要やバッジ、分類情報を整理して表示し、検索エンジンのクロール最適化とLLMによる参照を効率化します。
+- ローカル開発を重視した構成で、Pythonスクリプトによる柔軟なカスタマイズとテスト実行環境を備えています。
 - 📅 2026-11-11 (UTC) / 2026-11-12 (JST)
 
 ## [cat-task-manager](https://cat2151.github.io/cat-task-manager/)
