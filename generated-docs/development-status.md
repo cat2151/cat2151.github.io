@@ -1,50 +1,51 @@
-Last updated: 2026-12-27
+Last updated: 2026-12-28
 
 # Development Status
 
 ## 現在のIssues
-- 現在オープン中のIssueはありません（全件クローズ済みです）。
-- プロジェクトのタスクや不具合報告は現在登録されていない状態です。
-- 新規の機能追加や改善項目が発生した場合は、適宜Issueを作成してください。
+- オープン中のIssueはありません。
+- 現在進行中のタスクや課題は検出されていません。
+- 新規のIssue起票や既存機能の改善検討を行うフェーズです。
 
 ## 次の一手候補
-1. リポジトリ一覧生成スクリプトのテスト強化 ([Issue #22](../issue-notes/22.md))
-   - 最初の小さな一歩: `tests/test_repository_processor.py`の既存テストケースを実行し、カバレッジとエラーハンドリングの検証項目を1つ洗い出す
+1. リポジトリリスト生成機能のコード品質向上とテスト網羅性の確認 ([Issue #22](../issue-notes/22.md))
+   - 最初の小さな一歩: `src/generate_repo_list/generate_repo_list.py`のインポート構造と関数定義の依存関係を確認する
    - Agent実行プロンプト:
      ```
-     対象ファイル: `tests/test_repository_processor.py` および `src/generate_repo_list/repository_processor.py`
+     対象ファイル: `src/generate_repo_list/generate_repo_list.py`および`tests/test_integration.py`
 
-     実行内容: `repository_processor.py`における例外処理（APIエラーや不正なJSONレスポンス時）の網羅性を分析し、不足しているテストケースの設計案をmarkdown形式で出力してください。
+     実行内容: `src/generate_repo_list/generate_repo_list.py`のメイン処理フローを分析し、現在のテストケース（`tests/`配下）がカバーしている範囲と不足しているエッジケースをMarkdown形式でレポートしてください。
 
-     確認事項: 作業前に既存のpytest環境が正常に動作するか確認してください。
+     確認事項: 作業前に既存のテスト実行コマンド（pytest等）が正常にパスすることを確認してください。
 
-     期待する出力: 不足しているテストケースのリストと、追加すべき具体的なコードスニペットを含む分析レポートをmarkdown形式で生成してください。
+     期待する出力: `src/generate_repo_list/`におけるテストカバレッジの現状と、追加すべきテストケースのリストをまとめたMarkdownレポートを出力してください。
      ```
 
-2. 設定ファイル管理モジュールの検証 ([Issue #22](../issue-notes/22.md))
-   - 最初の小さな一歩: `src/generate_repo_list/config_manager.py`のデフォルト設定読み込み部分のコードを確認する
+2. 設定ファイルとテンプレートの整合性確認 ([Issue #22](../issue-notes/22.md))
+   - 最初の小さな一歩: `src/generate_repo_list/config.yml`と`src/generate_repo_list/json_ld_template.json`の構造を読み込む
    - Agent実行プロンプト:
      ```
-     対象ファイル: `src/generate_repo_list/config_manager.py` と `tests/test_config.py`
+     対象ファイル: `src/generate_repo_list/config.yml`と`src/generate_repo_list/config_manager.py`
 
-     実行内容: 設定ファイルが存在しない場合や一部のキーが欠損している場合の挙動を分析し、堅牢性を高めるための改善点を検証してください。
+     実行内容: `config.yml`で定義されている設定項目が`config_manager.py`でどのようにパースされ、バリデーションされているかを分析し、設定項目の抜け漏れや改善点を抽出してください。
 
-     確認事項: 既存のテストケースとの整合性を損なわないように依存関係を確認してください。
+     確認事項: 設定ファイルを変更しないこと。読み取り専用の分析として実行してください。
 
-     期待する出力: 設定ファイルの読み込みエラーに関する改善提案と、それに対するテスト追加の方向性をmarkdown形式で出力してください。
+     期待する出力: 設定管理の仕組みとバリデーションロジックの評価結果をMarkdown形式で出力してください。
      ```
 
-3. テンプレート処理の出力フォーマット確認 ([Issue #22](../issue-notes/22.md))
-   - 最初の小さな一歩: `src/generate_repo_list/template_processor.py`の入力と出力の仕様を確認する
+3. ドキュメントおよびプロジェクト概要スクリプトの動作確認 ([Issue #22](../issue-notes/22.md))
+   - 最初の小さな一歩: `debug_project_overview.py`の実行環境と依存関係を確認する
    - Agent実行プロンプト:
      ```
-     対象ファイル: `src/generate_repo_list/template_processor.py` と `src/generate_repo_list/markdown_generator.py`
+     対象ファイル: `debug_project_overview.py`と`test_project_overview.py`
 
-     実行内容: テンプレート変数置換処理およびMarkdown生成処理の連携部分を分析し、想定外の文字列が渡された場合の挙動を確認してください。
+     実行内容: プロジェクト概要をデバッグ・検証するためのスクリプト群（`debug_project_overview.py`, `test_project_overview.py`）の役割と実行手順を分析し、ドキュメント化のための情報を整理してください。
 
-     確認事項: 関連するモジュール間でのデータの受け渡しルールを確認してください。
+     確認事項: スクリプトの実行によって本番データや設定ファイルが意図せず書き換わらないことを確認してください。
 
-     期待する出力: テンプレート処理におけるエッジケースの洗い出し結果と、安全性を向上させるためのコード修正案をmarkdown形式で出力してください。
+     期待する出力: デバッグ用スクリプトの利用方法と、プロジェクト構造分析における活用手順をまとえたMarkdownドキュメントを出力してください。
+     ```
 
 ---
-Generated at: 2026-12-27 07:05:47 JST
+Generated at: 2026-12-28 07:06:03 JST
