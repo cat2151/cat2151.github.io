@@ -1,50 +1,51 @@
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 # Development Status
 
 ## 現在のIssues
 - 現在オープン中のIssueはありません。
-- プロジェクトのタスクはすべてクローズ済みです。
-- 新規のIssue起票またはメンテナンス作業の確認が必要です。
+- タスク管理はissue-notesディレクトリ内の既存ノート（例：[Issue #22](../issue-notes/22.md)）を参照してください。
+- 新規のIssue起票が必要な場合はタスクの棚卸しを行ってください。
 
 ## 次の一手候補
-1. リポジトリリスト生成機能のテストコード強化 ([Issue #22](../issue-notes/22.md))
-   - 最初の小さな一歩: `tests/test_repository_processor.py`の現在のテストカバレッジを測定し、未テストの分岐を洗い出す
+1. リポジトリ一覧生成スクリプトのテスト強化 ([Issue #22](../issue-notes/22.md))
+   - 最初の小さな一歩: `tests/`ディレクトリ内の既存テストファイルの構成とカバレッジ状況を確認する
    - Agent実行プロンプト:
      ```
-     対象ファイル: `tests/test_repository_processor.py` と `src/generate_repo_list/repository_processor.py`
+     対象ファイル: `tests/test_repository_processor.py`
 
-     実行内容: `repository_processor.py` の各関数のテストカバレッジを分析し、不足しているテストケースのリストをmarkdown形式で作成してください。
+     実行内容: `test_repository_processor.py`ファイルのテストケース構造を分析し、未カバーのエッジケースや例外処理の観点をmarkdown形式で列挙してください。
 
-     確認事項: 作業前にpytestが正常に実行できる環境であることを確認してください。
+     確認事項: 作業前に既存のpytest実行環境およびconftest.pyの設定に依存関係がないか確認してください。
 
-     期待する出力: `repository_processor.py` に対する追加すべきテストケースのリストと、その実装方針を記載したマークダウンファイル。
+     期待する出力: テストケースの網羅性を高めるための追加すべきテスト項目のリストをmarkdown形式で生成してください。
      ```
 
-2. 設定ファイル管理の検証 ([Issue #22](../issue-notes/22.md))
-   - 最初の小さな一歩: `src/generate_repo_list/config_manager.py` の入力値検証ロジックを確認する
+2. 大規模ファイルチェック機能の動作検証 ([Issue #22](../issue-notes/22.md))
+   - 最初の小さな一歩: `.github_automation/check_large_files/scripts/check_large_files.py`の内容を読み込み、設定ファイルとの連携部分を把握する
    - Agent実行プロンプト:
      ```
-     対象ファイル: `src/generate_repo_list/config_manager.py`
+     対象ファイル: `.github_automation/check_large_files/scripts/check_large_files.py`
 
-     実行内容: `config_manager.py` における設定ファイルの読み込みとエラーハンドリングの仕組みを分析し、異常系での挙動をmarkdown形式でまとめてください。
+     実行内容: `check_large_files.py`スクリプトの引数処理と設定ファイル読み込みロジックを分析し、エラーハンドリングの観点で改善点をmarkdown形式で出力してください。
 
-     確認事項: 既存のテスト `tests/test_config.py` との依存関係を確認してください。
+     確認事項: 関連する設定ファイルである`.github_automation/check_large_files/check-large-files.toml`との整合性を確認してください。
 
-     期待する出力: `config_manager.py` のエラーハンドリングに関する分析レポート（markdown形式）。
+     期待する出力: スクリプトの堅牢性を高めるための修正案と、追加すべき単体テストの提案をmarkdown形式で生成してください。
      ```
 
-3. ドキュメント・プロジェクト概要の整合性確認 ([Issue #22](../issue-notes/22.md))
-   - 最初の小さな一歩: `index.md` と `README.md` の記述内容の差異を確認する
+3. プロジェクト概要・ドキュメント自動生成ツールの確認 ([Issue #22](../issue-notes/22.md))
+   - 最初の小さな一歩: `src/generate_repo_list/generate_repo_list.py`のエントリーポイントを確認する
    - Agent実行プロンプト:
      ```
-     対象ファイル: `index.md` と `README.md`
+     対象ファイル: `src/generate_repo_list/generate_repo_list.py`
 
-     実行内容: `index.md` と `README.md` の内容を比較し、情報の一貫性を評価して差異をmarkdown形式で洗い出してください。
+     実行内容: `generate_repo_list.py`ファイルにおけるメインの処理フローを分析し、設定読み込みから出力までの依存関係をmarkdown形式で整理してください。
 
-     確認事項: プロジェクト全体の公開ドキュメント構造に影響を与えないことを確認してください。
+     確認事項: 同ディレクトリ内の他のモジュール（`config_manager.py`, `repository_processor.py`等）とのインターフェースを確認してください。
 
-     期待する出力: 2つのファイル間の差異リストと、修正が必要な箇所の提案（markdown形式）。
+     期待する出力: 処理フローの可視化ドキュメント、および将来的な機能拡張に向けたリファクタリングの観点をmarkdown形式で生成してください。
+     ```
 
 ---
-Generated at: 2026-12-29 07:07:45 JST
+Generated at: 2026-12-30 07:05:56 JST
