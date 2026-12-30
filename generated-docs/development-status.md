@@ -1,51 +1,50 @@
-Last updated: 2026-12-30
+Last updated: 2026-12-31
 
 # Development Status
 
 ## 現在のIssues
 - 現在オープン中のIssueはありません。
-- タスク管理はissue-notesディレクトリ内の既存ノート（例：[Issue #22](../issue-notes/22.md)）を参照してください。
-- 新規のIssue起票が必要な場合はタスクの棚卸しを行ってください。
+- タスクの追加や不具合報告がある場合は新しいIssueを作成してください。
+- 既存の完了済みIssue（例: [Issue #22](../issue-notes/22.md) 等）の振り返りやドキュメントの整備を行えます。
 
 ## 次の一手候補
-1. リポジトリ一覧生成スクリプトのテスト強化 ([Issue #22](../issue-notes/22.md))
-   - 最初の小さな一歩: `tests/`ディレクトリ内の既存テストファイルの構成とカバレッジ状況を確認する
+1. [リポジトリリスト生成機能のテスト拡充 (関連Issueなし)](../issue-notes/22.md)
+   - 最初の小さな一歩: `tests/`ディレクトリ内のテストファイル一覧を確認し、テストカバレッジの不足しているモジュールを特定する
    - Agent実行プロンプト:
      ```
-     対象ファイル: `tests/test_repository_processor.py`
+     対象ファイル: `src/generate_repo_list/generate_repo_list.py` と `tests/test_integration.py`
 
-     実行内容: `test_repository_processor.py`ファイルのテストケース構造を分析し、未カバーのエッジケースや例外処理の観点をmarkdown形式で列挙してください。
+     実行内容: `src/generate_repo_list/` 配下のモジュールに対する現在のテストカバレッジを分析し、不足しているテストケースのリストをmarkdown形式で出力してください。
 
-     確認事項: 作業前に既存のpytest実行環境およびconftest.pyの設定に依存関係がないか確認してください。
+     確認事項: 作業前に既存のpytest環境が正常に動作するか、`pytest.ini` や依存関係を確認してください。
 
-     期待する出力: テストケースの網羅性を高めるための追加すべきテスト項目のリストをmarkdown形式で生成してください。
+     期待する出力: 不足しているテストケースの洗い出し結果と、追加すべきテストコードの提案をmarkdown形式で生成してください。
      ```
 
-2. 大規模ファイルチェック機能の動作検証 ([Issue #22](../issue-notes/22.md))
-   - 最初の小さな一歩: `.github_automation/check_large_files/scripts/check_large_files.py`の内容を読み込み、設定ファイルとの連携部分を把握する
+2. [自動生成ドキュメントの品質確認とフォーマット検証 (関連Issueなし)](../issue-notes/22.md)
+   - 最初の小さな一歩: `generated-docs/` 配下のファイル構造と最新のコミットでの変更内容を確認する
    - Agent実行プロンプト:
      ```
-     対象ファイル: `.github_automation/check_large_files/scripts/check_large_files.py`
+     対象ファイル: `generated-docs/project-overview.md` と `index.md`
 
-     実行内容: `check_large_files.py`スクリプトの引数処理と設定ファイル読み込みロジックを分析し、エラーハンドリングの観点で改善点をmarkdown形式で出力してください。
+     実行内容: 対象ファイルの内容を分析し、リンク切れやフォーマットの崩れがないかをチェックし、改善点を洗い出してください。
 
-     確認事項: 関連する設定ファイルである`.github_automation/check_large_files/check-large-files.toml`との整合性を確認してください。
+     確認事項: 作業前にプロジェクトのビルドプロセスやドキュメント生成スクリプトの依存関係を確認してください。
 
-     期待する出力: スクリプトの堅牢性を高めるための修正案と、追加すべき単体テストの提案をmarkdown形式で生成してください。
+     期待する出力: ドキュメントの品質確認結果と、修正が必要な箇所のリストをmarkdown形式で出力してください。
      ```
 
-3. プロジェクト概要・ドキュメント自動生成ツールの確認 ([Issue #22](../issue-notes/22.md))
-   - 最初の小さな一歩: `src/generate_repo_list/generate_repo_list.py`のエントリーポイントを確認する
+3. [依存関係および設定ファイルのセキュリティ・整合性チェック (関連Issueなし)](../issue-notes/22.md)
+   - 最初の小さな一歩: `requirements.txt` と `package.json` の内容を目視で確認し、バージョンや設定の不整合がないかチェックする
    - Agent実行プロンプト:
      ```
-     対象ファイル: `src/generate_repo_list/generate_repo_list.py`
+     対象ファイル: `requirements.txt` と `requirements-dev.txt`
 
-     実行内容: `generate_repo_list.py`ファイルにおけるメインの処理フローを分析し、設定読み込みから出力までの依存関係をmarkdown形式で整理してください。
+     実行内容: 開発環境および本番環境のPython依存関係を分析し、古いパッケージや脆弱性の可能性があるものを洗い出し、更新方針を検討してください。
 
-     確認事項: 同ディレクトリ内の他のモジュール（`config_manager.py`, `repository_processor.py`等）とのインターフェースを確認してください。
+     確認事項: 依存関係を変更する前に、Pythonのバージョン要件（`ruff.toml` や `pytest.ini`）との整合性を確認してください。
 
-     期待する出力: 処理フローの可視化ドキュメント、および将来的な機能拡張に向けたリファクタリングの観点をmarkdown形式で生成してください。
-     ```
+     期待する出力: 依存関係の分析結果と推奨される更新リストをmarkdown形式で生成してください。
 
 ---
-Generated at: 2026-12-30 07:05:56 JST
+Generated at: 2026-12-31 07:06:47 JST
